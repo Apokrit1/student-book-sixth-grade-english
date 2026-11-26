@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const byId = id => document.getElementById(id);
   const escapeHtml = value => String(value ?? '').replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
   const escapeAttribute = escapeHtml;
-  const normalise = value => String(value ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
+  const normalise = value => String(value ?? '').trim().toLowerCase().replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ');
   const toAudioId = value => String(value).padStart(2, '0');
   const filePart = value => String(value ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
   const array = value => Array.isArray(value) ? value : [];
@@ -1130,13 +1130,78 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Checkbox persistence can be added if desired
   }
 
+  function workbookSectionOf(act) {
+    if (act.section) return act.section;
+    if (act.lesson) return `Lesson ${act.lesson}`;
+    if (act.title && act.title.includes('—')) return act.title.split('—')[0].trim();
+    if (act.title && act.title.includes(':')) return act.title.split(':')[0].trim();
+    return act.page ? `Page ${act.page}` : 'Activities';
+  }
+
+  function workbookModeBadge(act) {
+    if (array(act.shop_cards).length) return '🏪 Match & Choose';
+    if (array(act.pairs).length) return '🔗 Drag & Match';
+    if (array(act.gaps).length && array(act.word_bank).length) return act.dialogue_mode ? '💬 Dialogue Builder' : '🎯 Drag or Tap Bank';
+    if (array(act.gaps).length) return '✏️ Fill in the Blanks';
+    if (array(act.items).length && array(act.items[0]?.options).length) return '🔘 Multiple Choice';
+    if (act.letter_text && array(act.questions).length) return '📧 Reading & Facts';
+    if (act.part1 && act.part2) return '💡 Warm-up';
+    if (array(act.survey_items).length) return '📊 Survey & Write';
+    if (array(act.checklist).length || act.model_text) return '✍️ Guided Studio';
+    return '📝 Activity';
+  }
+
+  function shuffleDeterministic(list, seedStr) {
+    const arr = [...list];
+    let h = 2166136261;
+    for (let i = 0; i < seedStr.length; i++) {
+      h ^= seedStr.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    for (let i = arr.length - 1; i > 0; i--) {
+      h ^= h << 13;
+      h ^= h >>> 17;
+      h ^= h << 5;
+      const j = (h >>> 0) % (i + 1);
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    if (arr.length > 1 && arr.every((v, idx) => v === list[idx])) {
+      [arr[0], arr[1]] = [arr[1], arr[0]];
+    }
+    return arr;
+  }
+
+  function loadWorkbookProgress() {
+    try {
+      const raw = localStorage.getItem(`wb_progress_u${unitNum}`);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveWorkbookProgress(activityId, correct, total) {
+    try {
+      const store = loadWorkbookProgress();
+      store[activityId] = { correct, total, done: total > 0 && correct === total };
+      localStorage.setItem(`wb_progress_u${unitNum}`, JSON.stringify(store));
+    } catch (e) {}
+  }
+
   function renderWorkbook() {
     if (!workbookActivities.length) return '<p>No workbook activities loaded.</p>';
-    const lessons = [...new Set(workbookActivities.map(act => act.lesson || act.page ? `Lesson ${act.lesson || Math.ceil((act.page || 1) / 3)}` : 'Activities'))];
+    const sections = [...new Set(workbookActivities.map(act => workbookSectionOf(act)))];
     return `<div class="workbook-module">
+      <div class="wb-progress-banner no-print" id="wbProgressBanner">
+        <div class="wb-progress-info">
+          <strong>📓 Interactive Workbook Progress</strong>
+          <span id="wbProgressCount">0 / ${workbookActivities.length} completed</span>
+        </div>
+        <div class="wb-progress-track"><div class="wb-progress-fill" id="wbProgressFill" style="width:0%"></div></div>
+      </div>
       <div class="wb-filters-bar no-print">
-        <button class="wb-filter-btn active" type="button" data-wb-filter="all">All Activities (${workbookActivities.length})</button>
-        ${lessons.map(les => `<button class="wb-filter-btn" type="button" data-wb-filter="${escapeAttribute(les)}">${escapeHtml(les)}</button>`).join('')}
+        <button class="wb-filter-btn active" type="button" data-wb-filter="all">All (${workbookActivities.length})</button>
+        ${sections.map(sec => `<button class="wb-filter-btn" type="button" data-wb-filter="${escapeAttribute(sec)}">${escapeHtml(sec)}</button>`).join('')}
       </div>
       <div class="wb-cards-container" id="workbookCards">
         ${workbookActivities.map(activity => renderWorkbookCard(activity)).join('')}
@@ -1145,13 +1210,17 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   function renderWorkbookCard(activity) {
-    const les = activity.lesson || activity.page ? `Lesson ${activity.lesson || Math.ceil((activity.page || 1) / 3)}` : 'Activities';
-    return `<article class="wb-card" data-activity-id="${escapeAttribute(activity.id)}" data-lesson="${escapeAttribute(les)}">
+    const sec = workbookSectionOf(activity);
+    const modeLabel = workbookModeBadge(activity);
+    return `<article class="wb-card" data-activity-id="${escapeAttribute(activity.id)}" data-section="${escapeAttribute(sec)}">
       <div class="wb-card-header">
         <div>
-          <span class="badge freq-badge">Activity ${escapeHtml(activity.number || activity.id)}</span>
+          <div class="wb-card-badges">
+            <span class="badge freq-badge">Activity ${escapeHtml(activity.number || activity.id)}</span>
+            <span class="wb-mode-badge">${modeLabel}</span>
+            ${activity.page ? `<span class="wb-page-pill">p. ${escapeHtml(activity.page)}</span>` : ''}
+          </div>
           <h3 class="wb-card-title">${escapeHtml(activity.title || '')}</h3>
-          ${activity.page ? `<small style="color:#64748B;">Workbook page ${escapeHtml(activity.page)}</small>` : ''}
         </div>
         <div class="wb-card-status" data-status-activity="${escapeAttribute(activity.id)}"></div>
       </div>
@@ -1161,159 +1230,994 @@ document.addEventListener('DOMContentLoaded', async () => {
         ${renderWorkbookBody(activity)}
       </div>
       <div class="wb-card-actions no-print">
-        <button class="wb-btn wb-btn-primary" type="button" data-check-activity="${escapeAttribute(activity.id)}">Check Answers</button>
-        <button class="wb-btn wb-btn-retry" type="button" data-retry-activity="${escapeAttribute(activity.id)}" hidden>Try Again</button>
-        <button class="wb-btn wb-btn-reveal" type="button" data-reveal-activity="${escapeAttribute(activity.id)}">Show Answer</button>
+        <button class="wb-btn wb-btn-primary" type="button" data-check-activity="${escapeAttribute(activity.id)}">✓ Check Answers</button>
+        <button class="wb-btn wb-btn-retry" type="button" data-retry-activity="${escapeAttribute(activity.id)}" hidden>↻ Try Again</button>
+        <button class="wb-btn wb-btn-reveal" type="button" data-reveal-activity="${escapeAttribute(activity.id)}">👁️ Show Answer</button>
         <button class="wb-btn wb-btn-secondary" type="button" data-print-activity="${escapeAttribute(activity.id)}">📄 Print</button>
       </div>
-      <!-- Graduated Metalinguistic Feedback Box (Criterion 1.4) -->
-      <div class="wb-graduated-feedback-box" data-feedback-box="${escapeAttribute(activity.id)}" style="display:none;margin-top:12px;padding:12px;border-radius:10px;"></div>
+      <div class="wb-graduated-feedback-box" data-feedback-box="${escapeAttribute(activity.id)}" style="display:none;margin-top:12px;padding:12px;border-radius:12px;"></div>
     </article>`;
   }
 
-  function renderWorkbookBody(activity) {
-    const bankHtml = array(activity.word_bank).length ? `<div class="wb-word-bank"><span class="wb-word-bank-label">Word Bank:</span>${activity.word_bank.map(word => `<span class="wb-word-chip">${escapeHtml(word)}</span>`).join('')}</div>` : '';
-    if (array(activity.gaps).length) {
-      return `${bankHtml}<div class="wb-sentence-list">${activity.gaps.map(gap => `<div class="wb-sentence-row">
-        ${gap.speaker ? `<span class="wb-speaker-badge">${escapeHtml(gap.speaker)}</span>` : ''}
-        <div class="wb-sentence-body">
-          ${gap.label ? `<span>${escapeHtml(gap.label)}</span>` : ''}
-          <div>${escapeHtml(gap.prefix || '')} <input class="wb-gap-input" data-gap-id="${escapeAttribute(gap.id || uid())}" data-accepted="${escapeAttribute(array(gap.accepted || [gap.key_answer]).join('|||'))}"> ${escapeHtml(gap.suffix || '')}</div>
-        </div>
-      </div>`).join('')}</div>`;
+  function formatMultipleChoiceContext(text) {
+    const escaped = escapeHtml(text || '');
+    if (escaped.includes('_____')) {
+      return escaped.replace('_____', '<span class="wb-inline-blank" data-inline-blank="true">_____</span>');
     }
-    if (array(activity.items).length && array(activity.items[0].options).length) {
-      return `${bankHtml}<div class="wb-sentence-list">${activity.items.map((item, index) => `<div class="wb-sentence-row">
-        ${item.speaker ? `<span class="wb-speaker-badge">${escapeHtml(item.speaker)}</span>` : ''}
-        <div class="wb-sentence-body">
-          <span>${escapeHtml(item.context || item.prompt || item.sentence || '')}</span>
-          <select class="wb-match-select" data-item-select="${index}" data-key="${escapeAttribute(item.key_answer || item.target || '')}">
-            <option value="">Choose…</option>
-            ${array(item.options).map(option => `<option value="${escapeAttribute(option)}">${escapeHtml(option)}</option>`).join('')}
-          </select>
-        </div>
-      </div>`).join('')}</div>`;
+    if (/\[[^\]]+\]/.test(escaped)) {
+      return escaped.replace(/\[([^\]]+)\]/, '<span class="wb-error-word">$1</span> → <span class="wb-inline-blank" data-inline-blank="true">_____</span>');
     }
-    if (array(activity.items).length) {
-      return `${bankHtml}<div class="wb-subjects-grid">${activity.items.map((item, index) => `<div class="wb-subject-card">
-        ${resolveAsset(item.image) ? `<img class="wb-subject-img" src="${escapeAttribute(resolveAsset(item.image))}" alt="${escapeAttribute(item.alt || 'Workbook illustration')}">` : ''}
-        <input class="wb-gap-input" data-item-input="${index}" data-accepted="${escapeAttribute(array(item.accepted || [item.target || item.key_answer]).join('|||'))}" data-model="${escapeAttribute(item.target || item.key_answer || '')}" placeholder="Type answer">
-      </div>`).join('')}</div>`;
-    }
-    if (array(activity.pairs).length) {
-      return `${bankHtml}<div class="wb-sentence-list">${activity.pairs.map((pair, index) => `<div class="wb-sentence-row">
-        <span><strong>${escapeHtml(pair.prompt || pair.left || Object.values(pair)[0] || '')}</strong></span>
-        <input class="wb-gap-input" data-match-index="${index}" placeholder="Matching partner">
-      </div>`).join('')}</div>`;
-    }
-    return `${bankHtml}<textarea class="wb-pupil-textarea" data-semi-input="true" placeholder="Write your response..."></textarea>`;
+    return `${escaped} <span class="wb-inline-blank" data-inline-blank="true">_____</span>`;
   }
 
-  // Criterion 1.4: Graduated Metalinguistic Feedback Engine
+  function renderWorkbookBody(activity, opts = {}) {
+    const forPrint = Boolean(opts.forPrint);
+    const words = array(activity.word_bank);
+
+    // 1. Shop & Goods Interactive Builder (e.g., Unit 2 A1)
+    if (array(activity.shop_cards).length) {
+      const bankHtml = words.length ? `<div class="wb-word-bank wb-interactive-bank" data-bank-mode="single">
+        <span class="wb-word-bank-label">🏪 Shop Bank (drag or tap):</span>
+        <div class="wb-chip-tray">${words.map((w, idx) => `<button type="button" class="wb-word-chip wb-draggable-chip" draggable="true" data-shop-chip="${escapeAttribute(w)}" data-chip-idx="${idx}">${escapeHtml(w)}</button>`).join('')}</div>
+      </div>` : '';
+      return `${bankHtml}<div class="wb-shop-grid">${activity.shop_cards.map((card, i) => `<div class="wb-shop-card" data-shop-card="${i}">
+        <div class="wb-shop-top">
+          <span class="wb-shop-emoji" aria-hidden="true">${escapeHtml(card.emoji || '🏪')}</span>
+          <div>
+            <div class="wb-shop-clue">${escapeHtml(card.clue || '')}</div>
+            <div class="wb-shop-slot-wrap">
+              <span class="wb-mini-label">Shop:</span>
+              <input class="wb-gap-input wb-drop-target wb-shop-input" data-shop-slot="${i}" data-accepted="${escapeAttribute(card.shop_answer)}" data-model="${escapeAttribute(card.shop_answer)}" placeholder="Drop or type shop…">
+            </div>
+          </div>
+        </div>
+        <div class="wb-shop-goods">
+          <span class="wb-mini-label">What can you buy here?</span>
+          <div class="wb-mc-pills" role="radiogroup" data-goods-group="${i}" data-key="${escapeAttribute(card.goods_answer)}">
+            ${array(card.goods_options).map(opt => `<button type="button" class="wb-mc-pill" data-goods-opt="${escapeAttribute(opt)}">${escapeHtml(opt)}</button>`).join('')}
+          </div>
+        </div>
+      </div>`).join('')}</div>`;
+    }
+
+    // 2. Interactive Drag-and-Drop / Tap-to-Match Partner Board (e.g., A2, A3)
+    if (array(activity.pairs).length) {
+      const rightValues = activity.pairs.map(p => p.right || Object.values(p)[1] || '');
+      const shuffledRight = forPrint ? rightValues : shuffleDeterministic(rightValues, `${activity.id}_pairs`);
+      return `<div class="wb-match-board" data-match-board="true">
+        <div class="wb-match-instructions no-print">💡 Drag a card from the right into a slot on the left — or tap a card, then tap its matching slot! Tap a filled slot to clear it.</div>
+        <div class="wb-match-columns">
+          <div class="wb-match-left">
+            ${activity.pairs.map((pair, idx) => {
+              const leftText = pair.prompt || pair.left || Object.values(pair)[0] || '';
+              const rightText = pair.right || Object.values(pair)[1] || '';
+              return `<div class="wb-match-row-card">
+                <div class="wb-match-prompt"><span class="wb-item-badge">${idx + 1}</span> ${escapeHtml(leftText)}</div>
+                <button type="button" class="wb-match-slot wb-drop-target" data-pair-slot="${idx}" data-key="${escapeAttribute(rightText)}" data-value="">
+                  <span class="wb-slot-placeholder">${forPrint ? '________________' : 'Drop or tap partner…'}</span>
+                </button>
+              </div>`;
+            }).join('')}
+          </div>
+          <div class="wb-match-right">
+            <div class="wb-match-bank-title">Partner Cards</div>
+            <div class="wb-match-chip-pool">
+              ${shuffledRight.map((val, idx) => `<button type="button" class="wb-match-chip" draggable="true" data-match-chip="${escapeAttribute(val)}" data-chip-id="${idx}">${escapeHtml(val)}</button>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    // 3. Interactive Gaps with Drag-and-Drop / Tap-to-Fill Word Bank (e.g., A4, A6, B1, B2, B3)
+    if (array(activity.gaps).length) {
+      const reusable = words.length > 0 && activity.gaps.length > words.length;
+      const bankHtml = words.length ? `<div class="wb-word-bank wb-interactive-bank" data-bank-mode="${reusable ? 'reuse' : 'single'}">
+        <span class="wb-word-bank-label">🎯 Word Bank (${reusable ? 'tap or drag — words can be reused' : 'tap or drag into a blank'}):</span>
+        <div class="wb-chip-tray">${words.map((word, idx) => `<button type="button" class="wb-word-chip wb-draggable-chip" draggable="true" data-gap-chip="${escapeAttribute(word)}" data-chip-idx="${idx}">${escapeHtml(word)}</button>`).join('')}</div>
+      </div>` : '';
+
+      // Group continuation gaps (empty label & empty prefix) onto the same sentence row
+      const groups = [];
+      activity.gaps.forEach(gap => {
+        if (!gap.label && !gap.prefix && groups.length) {
+          groups[groups.length - 1].push(gap);
+        } else {
+          groups.push([gap]);
+        }
+      });
+
+      const isDialogue = Boolean(activity.dialogue_mode);
+      return `${bankHtml}<div class="wb-sentence-list ${isDialogue ? 'wb-dialogue-list' : ''}">${groups.map(group => {
+        const first = group[0];
+        const inputsHtml = group.map(gap => {
+          const accepted = array(gap.accepted || [gap.key_answer]).join('|||');
+          const wideClass = isDialogue ? 'wb-gap-wide' : (String(gap.key_answer || '').length > 10 ? 'wb-gap-medium' : '');
+          return `${gap.prefix ? `<span>${escapeHtml(gap.prefix)}</span> ` : ''}<input class="wb-gap-input wb-drop-target ${wideClass}" data-gap-id="${escapeAttribute(gap.id || uid())}" data-accepted="${escapeAttribute(accepted)}" data-key-answer="${escapeAttribute(gap.key_answer || '')}" ${gap.pair_group ? `data-pair-group="${escapeAttribute(gap.pair_group)}"` : ''} placeholder="${isDialogue ? 'Drop or tap dialogue line…' : 'Type or drop…'}">${gap.suffix ? ` <span class="${isDialogue ? 'wb-dialogue-reply' : ''}">${escapeHtml(gap.suffix)}</span>` : ''}`;
+        }).join(' ');
+        return `<div class="wb-sentence-row ${isDialogue ? 'wb-dialogue-row-card' : ''}">
+          ${first.label ? `<span class="wb-item-badge">${escapeHtml(first.label)}</span>` : ''}
+          ${first.speaker ? `<span class="wb-speaker-badge">${escapeHtml(first.speaker)}</span>` : ''}
+          <div class="wb-sentence-body">${inputsHtml}</div>
+        </div>`;
+      }).join('')}</div>`;
+    }
+
+    // 4. Interactive Multiple-Choice Pills (e.g., B4, B7)
+    if (array(activity.items).length && array(activity.items[0].options).length) {
+      return `<div class="wb-sentence-list">${activity.items.map((item, index) => `<div class="wb-sentence-row wb-mc-row" data-mc-row="${index}" data-key="${escapeAttribute(item.key_answer || item.target || '')}">
+        <span class="wb-item-badge">${index + 1}</span>
+        ${item.speaker ? `<span class="wb-speaker-badge">${escapeHtml(item.speaker)}</span>` : ''}
+        <div class="wb-sentence-body wb-mc-body">
+          <div class="wb-mc-sentence">${formatMultipleChoiceContext(item.context || item.prompt || item.sentence || '')}</div>
+          <div class="wb-mc-pills" role="radiogroup" aria-label="Options for item ${index + 1}">
+            ${array(item.options).map(option => `<button type="button" class="wb-mc-pill" data-mc-option="${escapeAttribute(option)}">${escapeHtml(option)}</button>`).join('')}
+          </div>
+        </div>
+      </div>`).join('')}</div>`;
+    }
+
+    // 5. Interactive Reading Comprehension (E-mail / Letter + Fact-Checked Questions, e.g. A7)
+    if (activity.letter_text && array(activity.questions).length) {
+      const meta = activity.email_meta || {};
+      const paragraphs = String(activity.letter_text).split('\n').filter(Boolean);
+      return `<div class="wb-reading-wrap">
+        <div class="wb-email-card">
+          <div class="wb-email-header">
+            <span class="wb-email-icon">📧</span>
+            <div>
+              ${meta.from ? `<div class="wb-email-meta"><strong>From:</strong> ${escapeHtml(meta.from)}</div>` : ''}
+              ${meta.subject ? `<div class="wb-email-meta"><strong>Subject:</strong> ${escapeHtml(meta.subject)}</div>` : ''}
+              ${!meta.from && !meta.subject ? `<div class="wb-email-meta"><strong>Reading Passage</strong></div>` : ''}
+            </div>
+          </div>
+          <div class="wb-email-body">
+            ${paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}
+          </div>
+        </div>
+        <div class="wb-reading-questions">
+          ${activity.questions.map((q, idx) => `<div class="wb-reading-q" data-reading-q="${idx}">
+            <label class="wb-reading-q-label" for="wb_rq_${escapeAttribute(activity.id)}_${idx}">
+              <span class="wb-item-badge">${idx + 1}</span> ${escapeHtml(q.question)}
+            </label>
+            <input id="wb_rq_${escapeAttribute(activity.id)}_${idx}" class="wb-gap-input wb-reading-input" data-reading-input="${idx}" data-facts="${escapeAttribute(array(q.key_facts).join('|||'))}" data-model="${escapeAttribute(q.model_answer || '')}" placeholder="Write your answer based on the text…">
+            <div class="wb-reading-facts-status" data-reading-status="${idx}"></div>
+          </div>`).join('')}
+        </div>
+      </div>`;
+    }
+
+    // 6. Interactive Two-Part Warm-up (e.g., Opening Page)
+    if (activity.part1 && activity.part2) {
+      const choices = array(activity.part1.choices || activity.part1.model_answers);
+      const modes = array(activity.part2.languages);
+      return `<div class="wb-warmup-grid">
+        <div class="wb-warmup-part">
+          <div class="wb-warmup-prompt">${escapeHtml(activity.part1.prompt || '')}</div>
+          ${choices.length ? `<div class="wb-chip-tray wb-warmup-chips" data-warmup-target="1">${choices.map(c => `<button type="button" class="wb-word-chip" data-warmup-chip="${escapeAttribute(c)}">+ ${escapeHtml(c)}</button>`).join('')}</div>` : ''}
+          <input class="wb-gap-input wb-reading-input" data-warmup-input="1" data-model="${escapeAttribute(array(activity.part1.model_answers).join(', '))}" placeholder="Tap ideas above or type shops in your area…">
+        </div>
+        <div class="wb-warmup-part">
+          <div class="wb-warmup-prompt">${escapeHtml(activity.part2.prompt || '')}</div>
+          ${modes.length ? `<div class="wb-warmup-modes">${modes.map((m, idx) => `<button type="button" class="wb-mode-choice" data-warmup-mode="${escapeAttribute(m.language || '')}"><strong>${idx === 0 ? '🏬' : '💻'}</strong> ${escapeHtml(m.language || '')}</button>`).join('')}</div>` : ''}
+          <input class="wb-gap-input wb-reading-input" data-warmup-input="2" data-model="I usually buy my clothes at a clothes shop so I can try them on and ask for my size." placeholder="Write where or how you usually buy your clothes…">
+        </div>
+      </div>
+      <div class="wb-model-box" data-model-box="${escapeAttribute(activity.id)}" hidden>
+        <strong>💡 Model Ideas:</strong>
+        <ul>
+          <li><strong>Part 1:</strong> ${escapeHtml(array(activity.part1.model_answers).join(', '))}</li>
+          <li><strong>Part 2:</strong> ${escapeHtml(modes.map(m => m.language).join(' / '))}</li>
+        </ul>
+      </div>`;
+    }
+
+    // 7. Image Vocabulary Grid (e.g., Unit 1)
+    if (array(activity.items).length) {
+      const bankHtml = words.length ? `<div class="wb-word-bank wb-interactive-bank" data-bank-mode="single">
+        <span class="wb-word-bank-label">Word Bank (tap or drag):</span>
+        <div class="wb-chip-tray">${words.map((w, idx) => `<button type="button" class="wb-word-chip wb-draggable-chip" draggable="true" data-gap-chip="${escapeAttribute(w)}" data-chip-idx="${idx}">${escapeHtml(w)}</button>`).join('')}</div>
+      </div>` : '';
+      return `${bankHtml}<div class="wb-subjects-grid">${activity.items.map((item, index) => `<div class="wb-subject-card">
+        ${resolveAsset(item.image) ? `<img class="wb-subject-img" src="${escapeAttribute(resolveAsset(item.image))}" alt="${escapeAttribute(item.alt || 'Workbook illustration')}">` : ''}
+        <input class="wb-gap-input wb-drop-target" data-item-input="${index}" data-accepted="${escapeAttribute(array(item.accepted || [item.target || item.key_answer]).join('|||'))}" data-model="${escapeAttribute(item.target || item.key_answer || '')}" placeholder="Type or drop answer">
+      </div>`).join('')}</div>`;
+    }
+
+    // 8. Interactive Guided Writing / Survey / Mediation Studio (e.g., A5, B5, B6, B8, C, D)
+    const checklist = array(activity.checklist);
+    const starters = array(activity.sentence_starters);
+    const surveyItems = array(activity.survey_items);
+    const surveyOpts = array(activity.survey_options);
+    const signCards = array(activity.sign_cards);
+
+    if (checklist.length || starters.length || activity.model_text || surveyItems.length || signCards.length) {
+      const surveyHtml = surveyItems.length ? `<div class="wb-survey-wrap" data-survey-wrap="true">
+        <div class="wb-survey-title">📊 Step 1: Complete your weekly food survey</div>
+        <div class="wb-survey-table">
+          ${surveyItems.map((si, idx) => `<div class="wb-survey-row" data-survey-row="${escapeAttribute(si.id)}" data-food-label="${escapeAttribute(si.label)}">
+            <span class="wb-survey-food">${escapeHtml(si.emoji || '🍽️')} <strong>${escapeHtml(si.label)}</strong></span>
+            <div class="wb-mc-pills">
+              ${surveyOpts.map(opt => `<button type="button" class="wb-mc-pill wb-survey-pill" data-survey-opt="${escapeAttribute(opt)}">${escapeHtml(opt)}</button>`).join('')}
+            </div>
+          </div>`).join('')}
+        </div>
+        <button type="button" class="wb-btn wb-btn-secondary wb-draft-survey-btn no-print" data-draft-survey="true">✨ Insert draft sentences from my survey</button>
+      </div>` : '';
+
+      const signsHtml = signCards.length ? `<div class="wb-sign-grid">
+        ${signCards.map(sc => `<div class="wb-sign-card">
+          <div class="wb-sign-num">Sign ${escapeHtml(sc.num)}</div>
+          <div class="wb-sign-icon">${escapeHtml(sc.icon || '🪧')}</div>
+          <div class="wb-sign-topic">${escapeHtml(sc.topic || '')}</div>
+          <div class="wb-sign-cue">${escapeHtml(sc.cue || '')}</div>
+        </div>`).join('')}
+      </div>` : '';
+
+      const bankHtml = words.length ? `<div class="wb-word-bank wb-insert-bank">
+        <span class="wb-word-bank-label">📝 Tap words to insert:</span>
+        <div class="wb-chip-tray">${words.map(word => `<button type="button" class="wb-word-chip" data-insert-text="${escapeAttribute(word)}">+ ${escapeHtml(word)}</button>`).join('')}</div>
+      </div>` : '';
+
+      const startersHtml = starters.length ? `<div class="wb-starters-bank">
+        <span class="wb-word-bank-label">💬 Sentence Starters (tap to add):</span>
+        <div class="wb-chip-tray">${starters.map(st => `<button type="button" class="wb-starter-chip" data-insert-text="${escapeAttribute(st.replace(/\.{3}$/, ' '))}">${escapeHtml(st)}</button>`).join('')}</div>
+      </div>` : '';
+
+      const checklistHtml = checklist.length ? `<div class="wb-checklist" data-live-checklist="true">
+        <div class="wb-checklist-title">✅ Self-Check Goals (updates live as you write)</div>
+        ${checklist.map(item => `<div class="wb-checklist-item" data-check-id="${escapeAttribute(item.id)}" data-keywords="${escapeAttribute(array(item.keywords).join('|||'))}">
+          <span class="wb-check-icon" aria-hidden="true">⬜</span>
+          <span>${escapeHtml(item.label)}</span>
+        </div>`).join('')}
+      </div>` : '';
+
+      const modelHtml = activity.model_text ? `<div class="wb-model-box" data-model-box="${escapeAttribute(activity.id)}" hidden>
+        <strong>🌟 Model Answer:</strong>
+        <p>${escapeHtml(activity.model_text)}</p>
+      </div>` : '';
+
+      return `<div class="wb-writing-studio">
+        ${surveyHtml}
+        ${signsHtml}
+        ${bankHtml}
+        ${startersHtml}
+        <textarea class="wb-pupil-textarea" data-studio-textarea="true" rows="4" placeholder="Write your response here, or tap the word chips and sentence starters above…"></textarea>
+        ${checklistHtml}
+        ${modelHtml}
+      </div>`;
+    }
+
+    // 9. Fallback open textarea
+    const fallbackBank = words.length ? `<div class="wb-word-bank wb-insert-bank"><span class="wb-word-bank-label">Word Bank:</span><div class="wb-chip-tray">${words.map(word => `<button type="button" class="wb-word-chip" data-insert-text="${escapeAttribute(word)}">${escapeHtml(word)}</button>`).join('')}</div></div>` : '';
+    const fallbackModel = array(activity.model_answers).length ? `<div class="wb-model-box" data-model-box="${escapeAttribute(activity.id)}" hidden><strong>💡 Model Answers:</strong><ul>${activity.model_answers.map(m => `<li>${escapeHtml(m)}</li>`).join('')}</ul></div>` : '';
+    return `${fallbackBank}<textarea class="wb-pupil-textarea" data-semi-input="true" rows="4" placeholder="Write your response..."></textarea>${fallbackModel}`;
+  }
+
+  function updateWorkbookProgressBar() {
+    const countEl = byId('wbProgressCount');
+    const fillEl = byId('wbProgressFill');
+    if (!countEl || !fillEl) return;
+    const progress = loadWorkbookProgress();
+    const total = workbookActivities.length;
+    const done = workbookActivities.filter(act => progress[act.id]?.done).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    countEl.textContent = `${done} / ${total} completed (${pct}%)`;
+    fillEl.style.width = `${pct}%`;
+  }
+
+  function insertAtCursor(textarea, snippet) {
+    if (!textarea) return;
+    const start = textarea.selectionStart ?? textarea.value.length;
+    const end = textarea.selectionEnd ?? textarea.value.length;
+    const before = textarea.value.slice(0, start);
+    const after = textarea.value.slice(end);
+    const needsSpaceBefore = before.length > 0 && !/[\s\n]$/.test(before);
+    const insert = (needsSpaceBefore ? ' ' : '') + snippet;
+    textarea.value = before + insert + after;
+    const nextPos = start + insert.length;
+    textarea.focus();
+    textarea.setSelectionRange(nextPos, nextPos);
+    textarea.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  // Criterion 1.4: Interactive Workbook Engine + Graduated Metalinguistic Feedback
   function setupWorkbook() {
     const container = byId('workbookCards');
     if (!container) return;
-    const filterBar = container.previousElementSibling;
+
+    const moduleRoot = container.closest('.workbook-module');
+    const filterBar = moduleRoot?.querySelector('.wb-filters-bar');
     filterBar?.addEventListener('click', event => {
       const button = event.target.closest('[data-wb-filter]');
       if (!button) return;
       filterBar.querySelectorAll('[data-wb-filter]').forEach(item => item.classList.toggle('active', item === button));
       container.querySelectorAll('.wb-card').forEach(card => {
-        card.hidden = button.dataset.wbFilter !== 'all' && card.dataset.lesson !== button.dataset.wbFilter;
+        card.hidden = button.dataset.wbFilter !== 'all' && card.dataset.section !== button.dataset.wbFilter;
       });
     });
+
+    const savedProgress = loadWorkbookProgress();
+    updateWorkbookProgressBar();
 
     workbookActivities.forEach(activity => {
       const card = container.querySelector(`[data-activity-id="${CSS.escape(activity.id)}"]`);
       if (!card) return;
-      const controls = [...card.querySelectorAll('input,select,textarea')];
       const status = card.querySelector(`[data-status-activity="${CSS.escape(activity.id)}"]`);
       const retry = card.querySelector(`[data-retry-activity="${CSS.escape(activity.id)}"]`);
       const feedbackBox = card.querySelector(`[data-feedback-box="${CSS.escape(activity.id)}"]`);
       let attemptCount = 0;
 
-      const setStatus = (correct, total) => {
-        status.innerHTML = `<span style="color:${correct === total ? '#276749' : '#c53030'};font-weight:700;">${correct} / ${total} correct</span>`;
-        if (retry) retry.hidden = correct === total;
+      if (savedProgress[activity.id]?.done && status) {
+        status.innerHTML = '<span class="wb-status-pill is-done">✓ Completed</span>';
+      }
+
+      const showFeedback = (correct, total, customPassMsg) => {
+        if (status) {
+          const isPerfect = total > 0 && correct === total;
+          status.innerHTML = `<span class="wb-status-pill ${isPerfect ? 'is-done' : 'is-partial'}">${correct} / ${total} ${isPerfect ? '✓' : 'correct'}</span>`;
+        }
+        if (retry) retry.hidden = total > 0 && correct === total;
+        saveWorkbookProgress(activity.id, correct, total);
+        updateWorkbookProgressBar();
+
+        if (!feedbackBox) return;
+        if (total > 0 && correct === total) {
+          feedbackBox.style.display = 'block';
+          feedbackBox.className = 'wb-graduated-feedback-box is-success';
+          feedbackBox.innerHTML = `<strong>🎉 Well done!</strong> ${escapeHtml(customPassMsg || 'All answers in this activity are correct.')}`;
+        } else {
+          feedbackBox.style.display = 'block';
+          feedbackBox.className = 'wb-graduated-feedback-box is-hint';
+          if (attemptCount === 1) {
+            const cueHint = activity.hints || (activity.tense ? `Remember: this activity practises ${activity.tense}. Check the nouns and context clues.` : 'Check the highlighted items and try again.');
+            feedbackBox.innerHTML = `<strong>💡 Step 1 Hint:</strong> ${escapeHtml(cueHint)}`;
+          } else {
+            const ruleNote = activity.hints || (activity.tense ? `Focus on ${activity.tense} — review the Grammar Lab rules for this unit.` : 'Look closely at the word bank and matching clues.');
+            feedbackBox.innerHTML = `<strong>📐 Step 2 Grammar Rule:</strong> ${escapeHtml(ruleNote)}<br><small>Click "Show Answer" anytime to inspect the model solution.</small>`;
+          }
+        }
       };
 
-      const validate = control => {
+      // --- INTERACTION MODE A: Shop & Goods Builder (a1) ---
+      if (array(activity.shop_cards).length) {
+        const slots = [...card.querySelectorAll('[data-shop-slot]')];
+        const chips = [...card.querySelectorAll('[data-shop-chip]')];
+        const groups = [...card.querySelectorAll('[data-goods-group]')];
+        let activeSlot = null;
+        let selectedChipVal = null;
+
+        const syncChipUsage = () => {
+          const used = slots.map(s => normalise(s.value)).filter(Boolean);
+          chips.forEach(ch => {
+            const val = normalise(ch.dataset.shopChip);
+            ch.classList.toggle('is-used', used.includes(val));
+            ch.classList.toggle('is-selected', selectedChipVal === ch.dataset.shopChip);
+          });
+        };
+
+        slots.forEach(slot => {
+          slot.addEventListener('focus', () => { activeSlot = slot; });
+          slot.addEventListener('input', syncChipUsage);
+          slot.addEventListener('click', () => {
+            if (selectedChipVal) {
+              slot.value = selectedChipVal;
+              slot.classList.remove('is-retry', 'is-correct', 'is-revealed');
+              selectedChipVal = null;
+              syncChipUsage();
+            } else {
+              activeSlot = slot;
+            }
+          });
+          slot.addEventListener('dragover', e => { e.preventDefault(); slot.classList.add('is-drag-over'); });
+          slot.addEventListener('dragleave', () => slot.classList.remove('is-drag-over'));
+          slot.addEventListener('drop', e => {
+            e.preventDefault();
+            slot.classList.remove('is-drag-over');
+            const text = e.dataTransfer?.getData('text/plain');
+            if (text) {
+              slot.value = text;
+              slot.classList.remove('is-retry', 'is-correct', 'is-revealed');
+              syncChipUsage();
+            }
+          });
+        });
+
+        chips.forEach(chip => {
+          chip.addEventListener('dragstart', e => {
+            e.dataTransfer?.setData('text/plain', chip.dataset.shopChip);
+          });
+          chip.addEventListener('click', () => {
+            const val = chip.dataset.shopChip;
+            const target = activeSlot || slots.find(s => !s.value.trim());
+            if (target) {
+              target.value = val;
+              target.classList.remove('is-retry', 'is-correct', 'is-revealed');
+              activeSlot = slots.find(s => !s.value.trim()) || null;
+              selectedChipVal = null;
+            } else {
+              selectedChipVal = selectedChipVal === val ? null : val;
+            }
+            syncChipUsage();
+          });
+        });
+
+        groups.forEach(group => {
+          group.addEventListener('click', e => {
+            const pill = e.target.closest('[data-goods-opt]');
+            if (!pill) return;
+            group.querySelectorAll('[data-goods-opt]').forEach(p => p.classList.remove('is-selected', 'is-correct', 'is-retry', 'is-revealed'));
+            pill.classList.add('is-selected');
+            group.dataset.selected = pill.dataset.goodsOpt;
+          });
+        });
+
+        card.querySelector(`[data-check-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {
+          attemptCount += 1;
+          let correct = 0;
+          const total = slots.length + groups.length;
+          slots.forEach(slot => {
+            const ok = normalise(slot.value) === normalise(slot.dataset.accepted);
+            slot.classList.toggle('is-correct', ok);
+            slot.classList.toggle('is-retry', !ok);
+            if (ok) correct += 1;
+          });
+          groups.forEach(group => {
+            const chosen = group.dataset.selected || '';
+            const ok = normalise(chosen) === normalise(group.dataset.key);
+            group.querySelectorAll('[data-goods-opt]').forEach(p => {
+              const isChosen = p.dataset.goodsOpt === chosen;
+              p.classList.toggle('is-correct', isChosen && ok);
+              p.classList.toggle('is-retry', isChosen && !ok);
+            });
+            group.classList.toggle('is-retry', !ok && !chosen);
+            if (ok) correct += 1;
+          });
+          showFeedback(correct, total);
+        });
+
+        card.querySelector(`[data-retry-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {
+          slots.forEach(slot => { if (slot.classList.contains('is-retry')) { slot.value = ''; slot.classList.remove('is-retry'); } });
+          groups.forEach(group => {
+            const chosen = group.dataset.selected || '';
+            if (normalise(chosen) !== normalise(group.dataset.key)) {
+              group.dataset.selected = '';
+              group.classList.remove('is-retry');
+              group.querySelectorAll('[data-goods-opt]').forEach(p => p.classList.remove('is-selected', 'is-retry'));
+            }
+          });
+          syncChipUsage();
+        });
+
+        card.querySelector(`[data-reveal-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {
+          slots.forEach(slot => {
+            slot.value = slot.dataset.model || '';
+            slot.classList.remove('is-retry');
+            slot.classList.add('is-revealed');
+          });
+          groups.forEach(group => {
+            group.dataset.selected = group.dataset.key;
+            group.classList.remove('is-retry');
+            group.querySelectorAll('[data-goods-opt]').forEach(p => {
+              const match = normalise(p.dataset.goodsOpt) === normalise(group.dataset.key);
+              p.classList.toggle('is-selected', match);
+              p.classList.toggle('is-revealed', match);
+              p.classList.remove('is-retry');
+            });
+          });
+          syncChipUsage();
+          if (status) status.innerHTML = '<span class="wb-status-pill is-revealed">Answers shown</span>';
+          if (retry) retry.hidden = true;
+        });
+
+        card.querySelector(`[data-print-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => printWorkbookActivity(activity));
+        return;
+      }
+
+      // --- INTERACTION MODE B: Drag-and-Drop / Tap-to-Match Board (pairs) ---
+      if (array(activity.pairs).length) {
+        const slots = [...card.querySelectorAll('[data-pair-slot]')];
+        const chips = [...card.querySelectorAll('[data-match-chip]')];
+        let selectedChip = null;
+
+        const syncMatchChips = () => {
+          const placed = slots.map(s => s.dataset.value).filter(Boolean);
+          chips.forEach(ch => {
+            const isUsed = placed.includes(ch.dataset.matchChip);
+            ch.classList.toggle('is-used', isUsed);
+            ch.classList.toggle('is-selected', selectedChip === ch);
+            ch.disabled = isUsed;
+          });
+        };
+
+        const placeInSlot = (slot, value) => {
+          // If this value was already in another slot, clear the old slot
+          slots.forEach(other => {
+            if (other !== slot && other.dataset.value === value) {
+              other.dataset.value = '';
+              other.innerHTML = '<span class="wb-slot-placeholder">Drop or tap partner…</span>';
+              other.classList.remove('is-filled', 'is-correct', 'is-retry', 'is-revealed');
+            }
+          });
+          slot.dataset.value = value;
+          slot.innerHTML = `<span class="wb-slot-filled-text">${escapeHtml(value)}</span><span class="wb-slot-clear" aria-hidden="true">×</span>`;
+          slot.classList.add('is-filled');
+          slot.classList.remove('is-correct', 'is-retry', 'is-revealed');
+          selectedChip = null;
+          syncMatchChips();
+        };
+
+        chips.forEach(chip => {
+          chip.addEventListener('dragstart', e => {
+            e.dataTransfer?.setData('text/plain', chip.dataset.matchChip);
+            chip.classList.add('is-dragging');
+          });
+          chip.addEventListener('dragend', () => chip.classList.remove('is-dragging'));
+          chip.addEventListener('click', () => {
+            if (chip.disabled) return;
+            selectedChip = selectedChip === chip ? null : chip;
+            syncMatchChips();
+          });
+        });
+
+        slots.forEach(slot => {
+          slot.addEventListener('dragover', e => { e.preventDefault(); slot.classList.add('is-drag-over'); });
+          slot.addEventListener('dragleave', () => slot.classList.remove('is-drag-over'));
+          slot.addEventListener('drop', e => {
+            e.preventDefault();
+            slot.classList.remove('is-drag-over');
+            const val = e.dataTransfer?.getData('text/plain');
+            if (val) placeInSlot(slot, val);
+          });
+          slot.addEventListener('click', () => {
+            if (selectedChip) {
+              placeInSlot(slot, selectedChip.dataset.matchChip);
+            } else if (slot.dataset.value) {
+              slot.dataset.value = '';
+              slot.innerHTML = '<span class="wb-slot-placeholder">Drop or tap partner…</span>';
+              slot.classList.remove('is-filled', 'is-correct', 'is-retry', 'is-revealed');
+              syncMatchChips();
+            }
+          });
+        });
+
+        card.querySelector(`[data-check-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {
+          attemptCount += 1;
+          let correct = 0;
+          slots.forEach(slot => {
+            const ok = normalise(slot.dataset.value) === normalise(slot.dataset.key);
+            slot.classList.toggle('is-correct', ok);
+            slot.classList.toggle('is-retry', !ok);
+            if (ok) correct += 1;
+          });
+          showFeedback(correct, slots.length);
+        });
+
+        card.querySelector(`[data-retry-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {
+          slots.forEach(slot => {
+            if (slot.classList.contains('is-retry')) {
+              slot.dataset.value = '';
+              slot.innerHTML = '<span class="wb-slot-placeholder">Drop or tap partner…</span>';
+              slot.classList.remove('is-filled', 'is-retry');
+            }
+          });
+          syncMatchChips();
+        });
+
+        card.querySelector(`[data-reveal-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {
+          slots.forEach(slot => {
+            slot.dataset.value = slot.dataset.key;
+            slot.innerHTML = `<span class="wb-slot-filled-text">${escapeHtml(slot.dataset.key)}</span>`;
+            slot.classList.remove('is-retry');
+            slot.classList.add('is-filled', 'is-revealed');
+          });
+          syncMatchChips();
+          if (status) status.innerHTML = '<span class="wb-status-pill is-revealed">Answers shown</span>';
+          if (retry) retry.hidden = true;
+        });
+
+        card.querySelector(`[data-print-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => printWorkbookActivity(activity));
+        return;
+      }
+
+      // --- INTERACTION MODE C: Multiple-Choice Pills (items with options) ---
+      if (array(activity.items).length && array(activity.items[0].options).length) {
+        const rows = [...card.querySelectorAll('[data-mc-row]')];
+        rows.forEach(row => {
+          const blank = row.querySelector('[data-inline-blank]');
+          row.addEventListener('click', e => {
+            const pill = e.target.closest('[data-mc-option]');
+            if (!pill) return;
+            row.querySelectorAll('[data-mc-option]').forEach(p => p.classList.remove('is-selected', 'is-correct', 'is-retry', 'is-revealed'));
+            pill.classList.add('is-selected');
+            row.dataset.selected = pill.dataset.mcOption;
+            row.classList.remove('is-correct', 'is-retry', 'is-revealed');
+            if (blank) {
+              blank.textContent = pill.dataset.mcOption;
+              blank.classList.add('is-filled');
+              blank.classList.remove('is-correct', 'is-retry', 'is-revealed');
+            }
+          });
+        });
+
+        card.querySelector(`[data-check-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {
+          attemptCount += 1;
+          let correct = 0;
+          rows.forEach(row => {
+            const chosen = row.dataset.selected || '';
+            const ok = normalise(chosen) === normalise(row.dataset.key);
+            row.classList.toggle('is-correct', ok);
+            row.classList.toggle('is-retry', !ok);
+            const blank = row.querySelector('[data-inline-blank]');
+            if (blank) {
+              blank.classList.toggle('is-correct', ok);
+              blank.classList.toggle('is-retry', !ok);
+            }
+            row.querySelectorAll('[data-mc-option]').forEach(p => {
+              const isChosen = p.dataset.mcOption === chosen;
+              p.classList.toggle('is-correct', isChosen && ok);
+              p.classList.toggle('is-retry', isChosen && !ok);
+            });
+            if (ok) correct += 1;
+          });
+          showFeedback(correct, rows.length);
+        });
+
+        card.querySelector(`[data-retry-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {
+          rows.forEach(row => {
+            if (row.classList.contains('is-retry')) {
+              row.dataset.selected = '';
+              row.classList.remove('is-retry');
+              row.querySelectorAll('[data-mc-option]').forEach(p => p.classList.remove('is-selected', 'is-retry'));
+              const blank = row.querySelector('[data-inline-blank]');
+              if (blank) {
+                blank.textContent = '_____';
+                blank.classList.remove('is-filled', 'is-retry');
+              }
+            }
+          });
+        });
+
+        card.querySelector(`[data-reveal-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {
+          rows.forEach(row => {
+            const key = row.dataset.key || '';
+            row.dataset.selected = key;
+            row.classList.remove('is-retry');
+            row.classList.add('is-revealed');
+            const blank = row.querySelector('[data-inline-blank]');
+            if (blank) {
+              blank.textContent = key;
+              blank.classList.add('is-filled', 'is-revealed');
+              blank.classList.remove('is-retry');
+            }
+            row.querySelectorAll('[data-mc-option]').forEach(p => {
+              const match = normalise(p.dataset.mcOption) === normalise(key);
+              p.classList.toggle('is-selected', match);
+              p.classList.toggle('is-revealed', match);
+              p.classList.remove('is-retry');
+            });
+          });
+          if (status) status.innerHTML = '<span class="wb-status-pill is-revealed">Answers shown</span>';
+          if (retry) retry.hidden = true;
+        });
+
+        card.querySelector(`[data-print-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => printWorkbookActivity(activity));
+        return;
+      }
+
+      // --- INTERACTION MODE D: Reading Comprehension with Key-Fact Check (a7) ---
+      if (activity.letter_text && array(activity.questions).length) {
+        const inputs = [...card.querySelectorAll('[data-reading-input]')];
+
+        card.querySelector(`[data-check-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {
+          attemptCount += 1;
+          let correct = 0;
+          inputs.forEach((inp, idx) => {
+            const val = normalise(inp.value);
+            const facts = (inp.dataset.facts || '').split('|||').filter(Boolean);
+            const matched = facts.filter(f => val.includes(normalise(f)));
+            const minNeeded = facts.length >= 3 ? 2 : 1;
+            const ok = val.length >= 2 && matched.length >= minNeeded;
+            inp.classList.toggle('is-correct', ok);
+            inp.classList.toggle('is-retry', !ok);
+            const stEl = card.querySelector(`[data-reading-status="${idx}"]`);
+            if (stEl) {
+              if (ok) {
+                stEl.innerHTML = `<span class="wb-fact-ok">✓ Key facts spotted: ${matched.map(m => `<em>${escapeHtml(m)}</em>`).join(', ')}</span>`;
+              } else {
+                stEl.innerHTML = `<span class="wb-fact-miss">Look for clues in the e-mail (${matched.length}/${minNeeded} key facts found).</span>`;
+              }
+            }
+            if (ok) correct += 1;
+          });
+          showFeedback(correct, inputs.length, 'Great reading comprehension! You found all the key facts in Steve’s e-mail.');
+        });
+
+        card.querySelector(`[data-retry-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {
+          inputs.forEach((inp, idx) => {
+            if (inp.classList.contains('is-retry')) {
+              inp.classList.remove('is-retry');
+              const stEl = card.querySelector(`[data-reading-status="${idx}"]`);
+              if (stEl) stEl.innerHTML = '';
+            }
+          });
+          inputs.find(i => !i.classList.contains('is-correct'))?.focus();
+        });
+
+        card.querySelector(`[data-reveal-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {
+          inputs.forEach((inp, idx) => {
+            const stEl = card.querySelector(`[data-reading-status="${idx}"]`);
+            if (stEl) {
+              stEl.innerHTML = `<span class="wb-fact-model">🌟 <strong>Model:</strong> ${escapeHtml(inp.dataset.model || '')}</span>`;
+            }
+          });
+          if (status) status.innerHTML = '<span class="wb-status-pill is-revealed">Model answers shown</span>';
+          if (retry) retry.hidden = true;
+        });
+
+        card.querySelector(`[data-print-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => printWorkbookActivity(activity));
+        return;
+      }
+
+      // --- INTERACTION MODE E: Two-Part Warm-up (opening_page) ---
+      if (activity.part1 && activity.part2) {
+        const inp1 = card.querySelector('[data-warmup-input="1"]');
+        const inp2 = card.querySelector('[data-warmup-input="2"]');
+        const modelBox = card.querySelector(`[data-model-box="${CSS.escape(activity.id)}"]`);
+
+        card.querySelectorAll('[data-warmup-chip]').forEach(ch => {
+          ch.addEventListener('click', () => {
+            const word = ch.dataset.warmupChip;
+            ch.classList.toggle('is-selected');
+            const selected = [...card.querySelectorAll('[data-warmup-chip].is-selected')].map(b => b.dataset.warmupChip);
+            if (inp1) inp1.value = selected.join(', ');
+          });
+        });
+
+        card.querySelectorAll('[data-warmup-mode]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            card.querySelectorAll('[data-warmup-mode]').forEach(b => b.classList.remove('is-selected'));
+            btn.classList.add('is-selected');
+            if (inp2) {
+              const phrase = btn.dataset.warmupMode;
+              inp2.value = `I usually shop ${phrase.toLowerCase().startsWith('online') ? 'online: I ' + phrase.split(':')[1]?.trim() : 'at the shop: I ' + phrase.split(':')[1]?.trim()}.`;
+            }
+          });
+        });
+
+        card.querySelector(`[data-check-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {
+          attemptCount += 1;
+          const ok1 = Boolean(inp1 && inp1.value.trim().length >= 3);
+          const ok2 = Boolean(inp2 && inp2.value.trim().length >= 5);
+          inp1?.classList.toggle('is-correct', ok1);
+          inp1?.classList.toggle('is-retry', !ok1);
+          inp2?.classList.toggle('is-correct', ok2);
+          inp2?.classList.toggle('is-retry', !ok2);
+          showFeedback((ok1 ? 1 : 0) + (ok2 ? 1 : 0), 2, 'Great warm-up! You are ready to explore Unit 2.');
+        });
+
+        card.querySelector(`[data-reveal-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {
+          if (modelBox) modelBox.hidden = false;
+          if (status) status.innerHTML = '<span class="wb-status-pill is-revealed">Model ideas shown</span>';
+        });
+
+        card.querySelector(`[data-print-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => printWorkbookActivity(activity));
+        return;
+      }
+
+      // --- INTERACTION MODE F: Guided Writing / Survey / Mediation Studio ---
+      const studioTextarea = card.querySelector('[data-studio-textarea]');
+      if (studioTextarea) {
+        const checklistItems = [...card.querySelectorAll('[data-check-id]')];
+        const modelBox = card.querySelector(`[data-model-box="${CSS.escape(activity.id)}"]`);
+
+        // Survey interactions (e.g., B6)
+        card.querySelectorAll('.wb-survey-row').forEach(srow => {
+          srow.addEventListener('click', e => {
+            const pill = e.target.closest('[data-survey-opt]');
+            if (!pill) return;
+            srow.querySelectorAll('[data-survey-opt]').forEach(p => p.classList.remove('is-selected'));
+            pill.classList.add('is-selected');
+            srow.dataset.chosen = pill.dataset.surveyOpt;
+          });
+        });
+
+        card.querySelector('[data-draft-survey]')?.addEventListener('click', () => {
+          const picked = [...card.querySelectorAll('.wb-survey-row')]
+            .filter(r => r.dataset.chosen)
+            .map(r => {
+              const food = r.dataset.foodLabel.toLowerCase();
+              const qty = r.dataset.chosen;
+              if (qty === 'not any') return `I do not eat any ${food}.`;
+              if (qty.includes('not much')) return `I do not eat much ${food}.`;
+              if (qty === 'a lot') return `I eat a lot of ${food}.`;
+              return `I eat some ${food}.`;
+            });
+          if (!picked.length) {
+            if (feedbackBox) {
+              feedbackBox.style.display = 'block';
+              feedbackBox.className = 'wb-graduated-feedback-box is-hint';
+              feedbackBox.innerHTML = '<strong>💡 Tip:</strong> Tap at least one quantity button in the survey above first!';
+            }
+            return;
+          }
+          const draft = picked.join(' ') + ' I think I have a healthy diet because ';
+          studioTextarea.value = draft;
+          studioTextarea.focus();
+          studioTextarea.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+
+        // Click-to-insert word bank & sentence starter chips
+        card.querySelectorAll('[data-insert-text]').forEach(btn => {
+          btn.addEventListener('click', () => insertAtCursor(studioTextarea, btn.dataset.insertText));
+        });
+
+        const evaluateChecklist = () => {
+          const text = normalise(studioTextarea.value);
+          let met = 0;
+          checklistItems.forEach(item => {
+            const kws = (item.dataset.keywords || '').split('|||').filter(Boolean);
+            const hit = text.length > 0 && kws.some(kw => text.includes(normalise(kw)));
+            item.classList.toggle('is-met', hit);
+            const icon = item.querySelector('.wb-check-icon');
+            if (icon) icon.textContent = hit ? '✅' : '⬜';
+            if (hit) met += 1;
+          });
+          return { met, total: checklistItems.length };
+        };
+
+        studioTextarea.addEventListener('input', evaluateChecklist);
+
+        card.querySelector(`[data-check-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {
+          attemptCount += 1;
+          if (checklistItems.length) {
+            const { met, total } = evaluateChecklist();
+            showFeedback(met, total, 'Awesome writing! You met every goal on the checklist.');
+          } else {
+            const ok = studioTextarea.value.trim().length >= 10;
+            showFeedback(ok ? 1 : 0, 1, 'Response saved! Compare it with the Model Answer if you like.');
+          }
+        });
+
+        card.querySelector(`[data-retry-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {
+          studioTextarea.focus();
+        });
+
+        card.querySelector(`[data-reveal-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {
+          if (modelBox) modelBox.hidden = false;
+          if (status) status.innerHTML = '<span class="wb-status-pill is-revealed">Model answer shown</span>';
+        });
+
+        card.querySelector(`[data-print-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => printWorkbookActivity(activity));
+        return;
+      }
+
+      // --- INTERACTION MODE G: Gaps / Image Items with Drag-and-Drop & Tap Word Bank ---
+      const controls = [...card.querySelectorAll('[data-gap-id], [data-item-input], [data-semi-input]')];
+      const gapChips = [...card.querySelectorAll('[data-gap-chip]')];
+      const bankEl = card.querySelector('.wb-interactive-bank');
+      const isReusable = bankEl?.dataset.bankMode === 'reuse';
+      let activeInput = null;
+
+      const syncGapChips = () => {
+        if (isReusable || !gapChips.length) return;
+        const usedCounts = {};
+        controls.forEach(c => {
+          const v = normalise(c.value);
+          if (v) usedCounts[v] = (usedCounts[v] || 0) + 1;
+        });
+        const remaining = { ...usedCounts };
+        gapChips.forEach(ch => {
+          const v = normalise(ch.dataset.gapChip);
+          if (remaining[v] > 0) {
+            ch.classList.add('is-used');
+            remaining[v] -= 1;
+          } else {
+            ch.classList.remove('is-used');
+          }
+        });
+      };
+
+      controls.forEach(ctrl => {
+        ctrl.addEventListener('focus', () => { activeInput = ctrl; });
+        ctrl.addEventListener('input', () => {
+          ctrl.classList.remove('is-correct', 'is-retry', 'is-revealed');
+          syncGapChips();
+        });
+        ctrl.addEventListener('dragover', e => { e.preventDefault(); ctrl.classList.add('is-drag-over'); });
+        ctrl.addEventListener('dragleave', () => ctrl.classList.remove('is-drag-over'));
+        ctrl.addEventListener('drop', e => {
+          e.preventDefault();
+          ctrl.classList.remove('is-drag-over');
+          const text = e.dataTransfer?.getData('text/plain');
+          if (text) {
+            ctrl.value = text;
+            ctrl.classList.remove('is-correct', 'is-retry', 'is-revealed');
+            syncGapChips();
+          }
+        });
+      });
+
+      gapChips.forEach(chip => {
+        chip.addEventListener('dragstart', e => {
+          e.dataTransfer?.setData('text/plain', chip.dataset.gapChip);
+        });
+        chip.addEventListener('click', () => {
+          const val = chip.dataset.gapChip;
+          const target = (activeInput && controls.includes(activeInput)) ? activeInput : controls.find(c => !c.value.trim());
+          if (target) {
+            target.value = val;
+            target.classList.remove('is-correct', 'is-retry', 'is-revealed');
+            // Advance focus to next empty gap for snappy tap-tap-tap completion
+            const nextEmpty = controls.find(c => !c.value.trim());
+            activeInput = nextEmpty || null;
+            syncGapChips();
+          }
+        });
+      });
+
+      card.querySelectorAll('[data-insert-text]').forEach(btn => {
+        const ta = card.querySelector('[data-semi-input]');
+        btn.addEventListener('click', () => insertAtCursor(ta, btn.dataset.insertText));
+      });
+
+      const validateControl = control => {
         const value = normalise(control.value);
+        if (!value) return false;
         if (control.matches('[data-gap-id], [data-item-input]')) {
           const accepted = control.dataset.accepted ? control.dataset.accepted.split('|||') : [];
-          return accepted.some(answer => normalise(answer) === value);
+          if (!accepted.some(answer => normalise(answer) === value)) return false;
+          // Prevent duplicate entries in symmetric pair_group (e.g., "fruit and fruit")
+          if (control.dataset.pairGroup) {
+            const siblings = controls.filter(c => c !== control && c.dataset.pairGroup === control.dataset.pairGroup);
+            if (siblings.some(s => normalise(s.value) === value)) return false;
+          }
+          return true;
         }
-        if (control.matches('[data-item-select]')) return normalise(control.dataset.key) === value;
         return Boolean(value);
       };
 
-      const check = () => {
+      card.querySelector(`[data-check-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {
         attemptCount += 1;
         let correct = 0;
-        let wrongControls = [];
-
         controls.forEach(control => {
-          const valid = validate(control);
+          const valid = validateControl(control);
           control.classList.toggle('is-correct', valid);
           control.classList.toggle('is-retry', !valid);
           if (valid) correct += 1;
-          else wrongControls.push(control);
         });
+        showFeedback(correct, controls.length);
+      });
 
-        setStatus(correct, controls.length);
-
-        if (feedbackBox) {
-          if (correct === controls.length) {
-            feedbackBox.style.display = 'block';
-            feedbackBox.style.background = '#F0FDF4';
-            feedbackBox.style.border = '2px solid #16A34A';
-            feedbackBox.innerHTML = '<strong>🎉 Well done!</strong> All answers in this activity are correct.';
-          } else {
-            feedbackBox.style.display = 'block';
-            feedbackBox.style.background = '#FEF2F2';
-            feedbackBox.style.border = '2px solid #DC2626';
-
-            // Graduated Feedback logic (Criterion 1.4)
-            if (attemptCount === 1) {
-              const cueHint = activity.book_check?.note || activity.hints || (activity.tense ? `Remember: this activity tests ${activity.tense}. Check the time signal words in the sentences.` : 'Look closely at the word bank and spelling.');
-              feedbackBox.innerHTML = `<strong>💡 Step 1 Hint:</strong> ${escapeHtml(cueHint)}`;
-            } else if (attemptCount >= 2) {
-              const ruleNote = activity.tense === 'Present Continuous' ? 'Rule: am / is / are + verb-ing (actions happening right now).' : (activity.tense === 'Present Simple' ? 'Rule: base verb (or verb + -s for he/she/it for routines and habits).' : 'Check the Grammar Lab pattern rules for this unit.');
-              feedbackBox.innerHTML = `<strong>📐 Step 2 Grammar Rule:</strong> ${escapeHtml(ruleNote)}<br><small style="color:#64748B;">Click "Show Answer" if you need to see the model solutions.</small>`;
-            }
-          }
-        }
-      };
-
-      const reveal = () => {
-        controls.forEach(control => {
-          if (control.matches('[data-gap-id]')) {
-            const gap = array(activity.gaps).find(item => String(item.id) === control.dataset.gapId);
-            control.value = gap?.key_answer || array(gap?.accepted)[0] || '';
-          } else if (control.matches('[data-item-select]')) {
-            control.value = control.dataset.key;
-          } else if (control.dataset.model) {
-            control.value = control.dataset.model;
-          }
-          control.classList.add('is-revealed');
-        });
-        if (status) status.textContent = 'Answers revealed';
-        if (retry) retry.hidden = true;
-        if (feedbackBox) {
-          feedbackBox.style.display = 'block';
-          feedbackBox.style.background = '#EFF6FF';
-          feedbackBox.style.border = '2px solid #2563EB';
-          feedbackBox.innerHTML = '<strong>Solutions displayed:</strong> Inspect the correct forms above.';
-        }
-      };
-
-      card.querySelector(`[data-check-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', check);
       card.querySelector(`[data-retry-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {
         const wrong = controls.filter(control => control.classList.contains('is-retry'));
         wrong.forEach(control => { control.value = ''; control.classList.remove('is-retry'); });
+        syncGapChips();
         wrong[0]?.focus();
       });
-      card.querySelector(`[data-reveal-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', reveal);
+
+      card.querySelector(`[data-reveal-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {
+        controls.forEach(control => {
+          if (control.matches('[data-gap-id]')) {
+            control.value = control.dataset.keyAnswer || (control.dataset.accepted || '').split('|||')[0] || '';
+          } else if (control.dataset.model) {
+            control.value = control.dataset.model;
+          }
+          control.classList.remove('is-retry');
+          control.classList.add('is-revealed');
+        });
+        const modelBox = card.querySelector(`[data-model-box="${CSS.escape(activity.id)}"]`);
+        if (modelBox) modelBox.hidden = false;
+        syncGapChips();
+        if (status) status.innerHTML = '<span class="wb-status-pill is-revealed">Answers shown</span>';
+        if (retry) retry.hidden = true;
+        if (feedbackBox) {
+          feedbackBox.style.display = 'block';
+          feedbackBox.className = 'wb-graduated-feedback-box is-info';
+          feedbackBox.innerHTML = '<strong>Solutions displayed:</strong> Inspect the correct forms above.';
+        }
+      });
+
       card.querySelector(`[data-print-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => printWorkbookActivity(activity));
     });
   }
@@ -1333,7 +2237,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       </div>
       ${renderBookCheck(activity.book_check)}
       ${activity.instruction ? `<p class="sheet-prompt-text">${escapeHtml(activity.instruction)}</p>` : ''}
-      ${renderWorkbookBody(activity)}
+      ${renderWorkbookBody(activity, { forPrint: true })}
       <div class="sheet-footer-bar"><span>${escapeHtml(unitLabel())}</span><span>Workbook Activity</span></div>
     </article>`;
     area.innerHTML = sheet;

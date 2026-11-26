@@ -1818,6 +1818,764 @@ table.vocab-table td {
   margin-bottom: 16px;
 }
 
+/* Interactive Workbook Progress & Header Badges */
+.wb-progress-banner {
+  background: var(--cream);
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 0 0 var(--ink);
+}
+
+.wb-progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 0.96rem;
+}
+
+.wb-progress-track {
+  height: 12px;
+  background: var(--snow);
+  border: 2px solid var(--ink);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.wb-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #22C55E, #16A34A);
+  transition: width 0.35s ease;
+}
+
+.wb-filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.wb-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.wb-mode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--sky-tint, #E0F2FE);
+  border: 1.5px solid var(--ink);
+  border-radius: 9999px;
+  padding: 2px 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.wb-page-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #475569;
+  padding: 2px 6px;
+}
+
+.wb-card-instruction {
+  margin: 0 0 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.wb-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  border: 2px solid var(--ink);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.wb-status-pill.is-done {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.wb-status-pill.is-partial {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.wb-status-pill.is-revealed {
+  background: #DBEAFE;
+  color: #1E40AF;
+}
+
+/* Interactive Word Bank & Chips */
+.wb-word-bank, .wb-starters-bank {
+  background: var(--cream);
+  border: 2px dashed var(--ink);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.wb-word-bank-label {
+  display: block;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.wb-chip-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wb-draggable-chip {
+  transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+}
+
+.wb-draggable-chip:hover {
+  background: var(--gold, #FDE047) !important;
+  transform: translateY(-2px);
+}
+
+.wb-draggable-chip.is-used {
+  opacity: 0.42;
+  text-decoration: line-through;
+}
+
+.wb-word-chip.is-selected,
+.wb-match-chip.is-selected,
+.wb-mc-pill.is-selected,
+.wb-mode-choice.is-selected {
+  background: var(--gold, #FDE047) !important;
+  color: var(--ink) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 0 var(--ink) !important;
+}
+
+/* Interactive Gaps & Dialogue Rows */
+.wb-sentence-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.wb-item-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  background: var(--ink);
+  color: var(--snow);
+  border-radius: 9999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.wb-sentence-body {
+  flex: 1;
+  line-height: 1.75;
+}
+
+.wb-gap-input {
+  min-width: 120px;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.wb-gap-medium {
+  min-width: 175px;
+}
+
+.wb-gap-wide {
+  min-width: 260px;
+  width: min(100%, 340px);
+}
+
+.wb-drop-target.is-drag-over {
+  background: #FEF9C3 !important;
+  border-color: var(--coral, #EA580C) !important;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.25);
+}
+
+.wb-dialogue-reply {
+  display: inline-block;
+  margin-left: 6px;
+  color: #475569;
+  font-style: italic;
+}
+
+/* Drag-and-Drop / Tap-to-Match Partner Board */
+.wb-match-instructions {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 12px;
+}
+
+.wb-match-columns {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .wb-match-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wb-match-row-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.wb-match-prompt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.wb-match-slot {
+  min-width: 145px;
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 2px dashed var(--ink);
+  border-radius: 10px;
+  background: var(--snow);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.15s, border-style 0.15s;
+}
+
+.wb-match-slot.is-filled {
+  border-style: solid;
+  background: #FEF3C7;
+}
+
+.wb-slot-placeholder {
+  color: #94A3B8;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.wb-slot-clear {
+  font-weight: 900;
+  opacity: 0.6;
+  margin-left: 4px;
+}
+
+.wb-match-right {
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 3px 0 0 var(--ink);
+}
+
+.wb-match-bank-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 0.86rem;
+  margin-bottom: 10px;
+}
+
+.wb-match-chip-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wb-match-chip {
+  background: var(--snow);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 7px 13px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--ink);
+  box-shadow: 0 2px 0 0 var(--ink);
+  cursor: grab;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.wb-match-chip:hover:not(:disabled) {
+  background: var(--lime, #BEF264);
+  transform: translateY(-2px);
+}
+
+.wb-match-chip.is-used {
+  opacity: 0.35;
+  cursor: default;
+  box-shadow: none;
+}
+
+/* Multiple-Choice Pills & Inline Blanks */
+.wb-mc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wb-mc-sentence {
+  font-weight: 600;
+  font-size: 0.96rem;
+}
+
+.wb-inline-blank {
+  display: inline-block;
+  min-width: 64px;
+  padding: 1px 10px;
+  margin: 0 2px;
+  border-bottom: 2.5px solid var(--ink);
+  border-radius: 6px 6px 0 0;
+  background: var(--snow);
+  font-weight: 800;
+  text-align: center;
+  color: #64748B;
+}
+
+.wb-inline-blank.is-filled {
+  color: var(--ink);
+  background: #FEF3C7;
+}
+
+.wb-error-word {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: #DC2626;
+  color: #B91C1C;
+  font-weight: 800;
+  padding: 0 4px;
+}
+
+.wb-mc-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wb-mc-pill {
+  background: var(--snow);
+  border: 2px solid var(--ink);
+  border-radius: 9999px;
+  padding: 5px 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink);
+  box-shadow: 0 2px 0 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.wb-mc-pill:hover {
+  background: #FEF9C3;
+  transform: translateY(-1px);
+}
+
+/* Shop & Goods Builder Cards (A1) */
+.wb-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.wb-shop-card {
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 3px 0 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wb-shop-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wb-shop-emoji {
+  font-size: 2rem;
+  width: 52px;
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--snow);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+.wb-shop-clue {
+  font-weight: 800;
+  font-size: 0.92rem;
+  margin-bottom: 4px;
+}
+
+.wb-shop-slot-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wb-shop-input {
+  width: 100%;
+  min-width: 140px;
+}
+
+.wb-mini-label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #475569;
+  margin-bottom: 4px;
+}
+
+/* Reading Comprehension E-mail Card (A7) */
+.wb-email-card {
+  background: var(--cream);
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 0 0 var(--ink);
+}
+
+.wb-email-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--sky-tint, #E0F2FE);
+  border-bottom: 2px solid var(--ink);
+  padding: 10px 16px;
+}
+
+.wb-email-icon {
+  font-size: 1.5rem;
+}
+
+.wb-email-meta {
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.wb-email-body {
+  padding: 16px 18px;
+  background: var(--snow);
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.wb-email-body p {
+  margin: 0 0 10px;
+}
+
+.wb-email-body p:last-child {
+  margin-bottom: 0;
+}
+
+.wb-reading-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wb-reading-q {
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.wb-reading-q-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.wb-reading-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.wb-reading-facts-status {
+  margin-top: 6px;
+  font-size: 0.84rem;
+}
+
+.wb-fact-ok { color: #15803D; font-weight: 700; }
+.wb-fact-miss { color: #B45309; font-weight: 600; }
+.wb-fact-model { color: #1D4ED8; font-weight: 600; }
+
+/* Warm-up Two-Part Grid */
+.wb-warmup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.wb-warmup-part {
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wb-warmup-prompt {
+  font-weight: 800;
+  font-size: 0.94rem;
+}
+
+.wb-warmup-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wb-mode-choice {
+  text-align: left;
+  background: var(--snow);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 2px 0 0 var(--ink);
+}
+
+/* Survey Grid (B6) & Sign Cards (C) */
+.wb-survey-wrap {
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.wb-survey-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.wb-survey-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1.5px dashed rgba(15, 23, 42, 0.16);
+}
+
+.wb-survey-row:last-child {
+  border-bottom: none;
+}
+
+.wb-survey-food {
+  min-width: 145px;
+  font-size: 0.92rem;
+}
+
+.wb-draft-survey-btn {
+  margin-top: 12px;
+}
+
+.wb-sign-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.wb-sign-card {
+  background: #FEF3C7;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0 3px 0 0 var(--ink);
+}
+
+.wb-sign-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #92400E;
+}
+
+.wb-sign-icon { font-size: 1.6rem; margin: 4px 0; }
+.wb-sign-topic { font-weight: 800; font-size: 0.86rem; }
+.wb-sign-cue { font-size: 0.78rem; color: #475569; margin-top: 2px; }
+
+/* Guided Writing Studio & Live Checklist */
+.wb-pupil-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  min-height: 96px;
+  line-height: 1.55;
+}
+
+.wb-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.wb-btn[hidden],
+.wb-model-box[hidden],
+.wb-card[hidden] {
+  display: none !important;
+}
+
+.wb-checklist-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 0.88rem;
+  margin-bottom: 8px;
+}
+
+.wb-checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.wb-checklist-item.is-met {
+  color: #15803D;
+  font-weight: 800;
+}
+
+.wb-model-box {
+  margin-top: 12px;
+  background: #EFF6FF;
+  border: 2px solid #2563EB;
+  border-radius: 14px;
+  padding: 12px 16px;
+  color: #1E3A8A;
+}
+
+.wb-model-box p, .wb-model-box ul {
+  margin: 6px 0 0;
+}
+
+/* Validation & Feedback States */
+.wb-card .is-correct,
+.wb-mc-pill.is-correct,
+.wb-match-slot.is-correct,
+.wb-inline-blank.is-correct {
+  background: #DCFCE7 !important;
+  border-color: #16A34A !important;
+  color: #14532D !important;
+}
+
+.wb-card .is-retry,
+.wb-mc-pill.is-retry,
+.wb-match-slot.is-retry,
+.wb-inline-blank.is-retry {
+  background: #FEE2E2 !important;
+  border-color: #DC2626 !important;
+  color: #7F1D1D !important;
+}
+
+.wb-card .is-revealed,
+.wb-mc-pill.is-revealed,
+.wb-match-slot.is-revealed,
+.wb-inline-blank.is-revealed {
+  background: #DBEAFE !important;
+  border-color: #2563EB !important;
+  color: #1E3A8A !important;
+}
+
+.wb-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.wb-graduated-feedback-box.is-success {
+  background: #F0FDF4;
+  border: 2px solid #16A34A;
+  color: #14532D;
+}
+
+.wb-graduated-feedback-box.is-hint {
+  background: #FEF2F2;
+  border: 2px solid #DC2626;
+  color: #7F1D1D;
+}
+
+.wb-graduated-feedback-box.is-info {
+  background: #EFF6FF;
+  border: 2px solid #2563EB;
+  color: #1E3A8A;
+}
+
+
 
 /* =============================================================
    PRINT OPTIMIZATION: COMPACT 2-COLUMN A4 VOCABULARY GUIDE
