@@ -1140,13 +1140,20 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   function workbookModeBadge(act) {
     if (array(act.shop_cards).length) return '🏪 Match & Choose';
+    if (array(act.landforms).length) return '🗺️ Geography Table';
+    if (array(act.adverbs).length) return '⏱️ Sentence Builder';
+    if (array(act.starters).length) return '❓ Question Builder';
     if (array(act.pairs).length) return '🔗 Drag & Match';
     if (array(act.gaps).length && array(act.word_bank).length) return act.dialogue_mode ? '💬 Dialogue Builder' : '🎯 Drag or Tap Bank';
     if (array(act.gaps).length) return '✏️ Fill in the Blanks';
     if (array(act.items).length && array(act.items[0]?.options).length) return '🔘 Multiple Choice';
+    if (array(act.items).length) return '🖼️ Picture Match';
     if (act.letter_text && array(act.questions).length) return '📧 Reading & Facts';
     if (act.part1 && act.part2) return '💡 Warm-up';
     if (array(act.survey_items).length) return '📊 Survey & Write';
+    if (act.greek_timetable) return '🗓️ Timetable Mediation';
+    if (act.incoming_email) return '✉️ E-mail Reply';
+    if (act.image && array(act.checklist).length) return '📸 Photo Description';
     if (array(act.checklist).length || act.model_text) return '✍️ Guided Studio';
     return '📝 Activity';
   }
@@ -1335,8 +1342,9 @@ document.addEventListener('DOMContentLoaded', async () => {
           const wideClass = isDialogue ? 'wb-gap-wide' : (String(gap.key_answer || '').length > 10 ? 'wb-gap-medium' : '');
           return `${gap.prefix ? `<span>${escapeHtml(gap.prefix)}</span> ` : ''}<input class="wb-gap-input wb-drop-target ${wideClass}" data-gap-id="${escapeAttribute(gap.id || uid())}" data-accepted="${escapeAttribute(accepted)}" data-key-answer="${escapeAttribute(gap.key_answer || '')}" ${gap.pair_group ? `data-pair-group="${escapeAttribute(gap.pair_group)}"` : ''} placeholder="${isDialogue ? 'Drop or tap dialogue line…' : 'Type or drop…'}">${gap.suffix ? ` <span class="${isDialogue ? 'wb-dialogue-reply' : ''}">${escapeHtml(gap.suffix)}</span>` : ''}`;
         }).join(' ');
+        const showBadge = first.label && (!first.prefix || !String(first.prefix).startsWith(String(first.label)));
         return `<div class="wb-sentence-row ${isDialogue ? 'wb-dialogue-row-card' : ''}">
-          ${first.label ? `<span class="wb-item-badge">${escapeHtml(first.label)}</span>` : ''}
+          ${showBadge ? `<span class="wb-item-badge">${escapeHtml(first.label)}</span>` : ''}
           ${first.speaker ? `<span class="wb-speaker-badge">${escapeHtml(first.speaker)}</span>` : ''}
           <div class="wb-sentence-body">${inputsHtml}</div>
         </div>`;
@@ -1387,35 +1395,83 @@ document.addEventListener('DOMContentLoaded', async () => {
       </div>`;
     }
 
-    // 6. Interactive Two-Part Warm-up (e.g., Opening Page)
+    // 5b. Interactive Landforms Geography Table (e.g., Unit 1 A2)
+    if (array(activity.landforms).length) {
+      return `<div class="wb-landforms-wrap">
+        <table class="wb-landforms-table">
+          <thead>
+            <tr>
+              <th>Landform</th>
+              <th>Meaning</th>
+              <th>Greek Geography Example (tap a hint or type)</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${activity.landforms.map((lf, idx) => `<tr data-landform-row="${idx}">
+              <td><strong>${escapeHtml(lf.landform)}</strong>${lf.greek_term ? `<div class="wb-lf-greek" lang="el">${escapeHtml(lf.greek_term)}</div>` : ''}</td>
+              <td class="wb-lf-def">${escapeHtml(lf.definition || '')}</td>
+              <td>
+                <input class="wb-gap-input wb-reading-input" data-landform-input="${idx}" data-examples="${escapeAttribute(array(lf.model_examples).join('|||'))}" placeholder="e.g. ${escapeAttribute(array(lf.model_examples)[0] || 'Write an example…')}">
+                <div class="wb-lf-status" data-landform-status="${idx}"></div>
+              </td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`;
+    }
+
+    // 5c. Interactive Adverbs / Question-Starters Sentence Builder (e.g., Unit 1 B4, B5)
+    const promptWords = array(activity.adverbs).length ? array(activity.adverbs) : array(activity.starters);
+    if (promptWords.length) {
+      const isQuestions = Boolean(array(activity.starters).length);
+      const models = array(activity.model_answers);
+      return `<div class="wb-builder-wrap" data-prompt-builder="${isQuestions ? 'questions' : 'adverbs'}">
+        ${activity.example ? `<div class="wb-builder-example"><strong>💡 Example:</strong> ${escapeHtml(activity.example)}</div>` : ''}
+        <div class="wb-sentence-list">
+          ${promptWords.map((word, idx) => `<div class="wb-sentence-row wb-builder-row" data-builder-row="${idx}">
+            <span class="wb-builder-word">${escapeHtml(word)}</span>
+            <div class="wb-sentence-body">
+              <input class="wb-gap-input wb-reading-input" data-builder-input="${idx}" data-target-word="${escapeAttribute(word)}" data-model="${escapeAttribute(models[idx] || '')}" placeholder="${isQuestions ? `Write a question starting with "${escapeAttribute(word)}…?"` : `Write a true sentence using "${escapeAttribute(word)}"…`}">
+              <div class="wb-reading-facts-status" data-builder-status="${idx}"></div>
+            </div>
+          </div>`).join('')}
+        </div>
+      </div>`;
+    }
+
+    // 6. Interactive Two-Part Warm-up (e.g., Unit 1 & Unit 2 Opening Page)
     if (activity.part1 && activity.part2) {
       const choices = array(activity.part1.choices || activity.part1.model_answers);
       const modes = array(activity.part2.languages);
+      const isLangLookup = modes.length > 0 && Boolean(modes[0].river || modes[0].mountain);
       return `<div class="wb-warmup-grid">
         <div class="wb-warmup-part">
           <div class="wb-warmup-prompt">${escapeHtml(activity.part1.prompt || '')}</div>
           ${choices.length ? `<div class="wb-chip-tray wb-warmup-chips" data-warmup-target="1">${choices.map(c => `<button type="button" class="wb-word-chip" data-warmup-chip="${escapeAttribute(c)}">+ ${escapeHtml(c)}</button>`).join('')}</div>` : ''}
-          <input class="wb-gap-input wb-reading-input" data-warmup-input="1" data-model="${escapeAttribute(array(activity.part1.model_answers).join(', '))}" placeholder="Tap ideas above or type shops in your area…">
+          <input class="wb-gap-input wb-reading-input" data-warmup-input="1" data-model="${escapeAttribute(array(activity.part1.model_answers).join(', '))}" placeholder="Tap ideas above or write your own answer…">
         </div>
         <div class="wb-warmup-part">
           <div class="wb-warmup-prompt">${escapeHtml(activity.part2.prompt || '')}</div>
-          ${modes.length ? `<div class="wb-warmup-modes">${modes.map((m, idx) => `<button type="button" class="wb-mode-choice" data-warmup-mode="${escapeAttribute(m.language || '')}"><strong>${idx === 0 ? '🏬' : '💻'}</strong> ${escapeHtml(m.language || '')}</button>`).join('')}</div>` : ''}
-          <input class="wb-gap-input wb-reading-input" data-warmup-input="2" data-model="I usually buy my clothes at a clothes shop so I can try them on and ask for my size." placeholder="Write where or how you usually buy your clothes…">
+          ${isLangLookup
+            ? `<div class="wb-chip-tray wb-lang-explorer">${modes.map(m => `<button type="button" class="wb-word-chip" data-lang-btn="${escapeAttribute(`${m.language}: river = ${m.river}, mountain = ${m.mountain}`)}">🌍 ${escapeHtml(m.language)}</button>`).join('')}</div><div class="wb-lang-preview" data-lang-preview="true">Tap a language above to discover how to say <em>river</em> and <em>mountain</em>!</div>`
+            : (modes.length ? `<div class="wb-warmup-modes">${modes.map((m, idx) => `<button type="button" class="wb-mode-choice" data-warmup-mode="${escapeAttribute(m.language || '')}"><strong>${idx === 0 ? '🏬' : '💻'}</strong> ${escapeHtml(m.language || '')}</button>`).join('')}</div>` : '')
+          }
+          <input class="wb-gap-input wb-reading-input" data-warmup-input="2" data-model="${isLangLookup ? 'French: rivière / montagne; German: Fluss / Berg' : 'I usually buy my clothes at a clothes shop so I can try them on and ask for my size.'}" placeholder="${isLangLookup ? 'Write the words you discovered in another language…' : 'Write where or how you usually buy your clothes…'}">
         </div>
       </div>
       <div class="wb-model-box" data-model-box="${escapeAttribute(activity.id)}" hidden>
         <strong>💡 Model Ideas:</strong>
         <ul>
           <li><strong>Part 1:</strong> ${escapeHtml(array(activity.part1.model_answers).join(', '))}</li>
-          <li><strong>Part 2:</strong> ${escapeHtml(modes.map(m => m.language).join(' / '))}</li>
+          <li><strong>Part 2:</strong> ${escapeHtml(isLangLookup ? modes.map(m => `${m.language} (${m.river} / ${m.mountain})`).join(' · ') : modes.map(m => m.language).join(' / '))}</li>
         </ul>
       </div>`;
     }
 
-    // 7. Image Vocabulary Grid (e.g., Unit 1)
+    // 7. Image Vocabulary Grid (e.g., Unit 1 A3)
     if (array(activity.items).length) {
       const bankHtml = words.length ? `<div class="wb-word-bank wb-interactive-bank" data-bank-mode="single">
-        <span class="wb-word-bank-label">Word Bank (tap or drag):</span>
+        <span class="wb-word-bank-label">🎯 Word Bank (tap or drag into a box):</span>
         <div class="wb-chip-tray">${words.map((w, idx) => `<button type="button" class="wb-word-chip wb-draggable-chip" draggable="true" data-gap-chip="${escapeAttribute(w)}" data-chip-idx="${idx}">${escapeHtml(w)}</button>`).join('')}</div>
       </div>` : '';
       return `${bankHtml}<div class="wb-subjects-grid">${activity.items.map((item, index) => `<div class="wb-subject-card">
@@ -1424,14 +1480,49 @@ document.addEventListener('DOMContentLoaded', async () => {
       </div>`).join('')}</div>`;
     }
 
-    // 8. Interactive Guided Writing / Survey / Mediation Studio (e.g., A5, B5, B6, B8, C, D)
+    // 8. Interactive Guided Writing / Survey / Mediation Studio (e.g., U1 C2-E, U2 A5, B5, B6, B8, C, D)
     const checklist = array(activity.checklist);
     const starters = array(activity.sentence_starters);
     const surveyItems = array(activity.survey_items);
     const surveyOpts = array(activity.survey_options);
     const signCards = array(activity.sign_cards);
 
-    if (checklist.length || starters.length || activity.model_text || surveyItems.length || signCards.length) {
+    if (checklist.length || starters.length || activity.model_text || surveyItems.length || signCards.length || activity.incoming_email || activity.greek_timetable) {
+      const incomingEmailHtml = activity.incoming_email ? `<div class="wb-email-card">
+        <div class="wb-email-header">
+          <span class="wb-email-icon">✉️</span>
+          <div class="wb-email-meta"><strong>Incoming Message</strong></div>
+        </div>
+        <div class="wb-email-body">${String(activity.incoming_email).split('\n').filter(Boolean).map(p => `<p>${escapeHtml(p)}</p>`).join('')}</div>
+      </div>` : '';
+
+      const photoHtml = activity.image ? `<div class="wb-photo-prompt">
+        <img class="wb-photo-img" src="${escapeAttribute(resolveAsset(activity.image))}" alt="${escapeAttribute(activity.title || 'Workbook illustration')}">
+        ${activity.starter_text ? `<button type="button" class="wb-starter-banner" data-insert-text="${escapeAttribute(activity.starter_text.replace(/…$/, ' '))}"><strong>💬 Tap to start with book opener:</strong> ${escapeHtml(activity.starter_text)}</button>` : ''}
+      </div>` : '';
+
+      const timetableHtml = activity.greek_timetable ? (() => {
+        const days = Object.keys(activity.greek_timetable);
+        const trans = activity.subject_translations || {};
+        const maxRows = Math.max(...days.map(d => array(activity.greek_timetable[d]).length), 0);
+        const dayMap = { 'ΔΕΥΤΕΡΑ': 'Monday', 'ΤΡΙΤΗ': 'Tuesday', 'ΤΕΤΑΡΤΗ': 'Wednesday', 'ΠΕΜΠΤΗ': 'Thursday', 'ΠΑΡΑΣΚΕΥΗ': 'Friday' };
+        return `<div class="wb-timetable-wrap">
+          <div class="wb-survey-title">🗓️ Tap any Greek subject below to insert its English translation into your note!</div>
+          <div class="wb-timetable-scroll">
+            <table class="wb-timetable">
+              <thead><tr>${days.map(d => `<th><span lang="el">${escapeHtml(d)}</span><small>${escapeHtml(dayMap[d] || '')}</small></th>`).join('')}</tr></thead>
+              <tbody>
+                ${Array.from({ length: maxRows }, (_, r) => `<tr>${days.map(d => {
+                  const gr = array(activity.greek_timetable[d])[r] || '';
+                  const en = trans[gr] || gr;
+                  return gr ? `<td><button type="button" class="wb-tt-cell" data-insert-text="${escapeAttribute(en)}" title="${escapeAttribute(en)}"><span lang="el">${escapeHtml(gr)}</span><small>${escapeHtml(en)}</small></button></td>` : '<td></td>';
+                }).join('')}</tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+      })() : '';
+
       const surveyHtml = surveyItems.length ? `<div class="wb-survey-wrap" data-survey-wrap="true">
         <div class="wb-survey-title">📊 Step 1: Complete your weekly food survey</div>
         <div class="wb-survey-table">
@@ -1449,8 +1540,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         ${signCards.map(sc => `<div class="wb-sign-card">
           <div class="wb-sign-num">Sign ${escapeHtml(sc.num)}</div>
           <div class="wb-sign-icon">${escapeHtml(sc.icon || '🪧')}</div>
-          <div class="wb-sign-topic">${escapeHtml(sc.topic || '')}</div>
-          <div class="wb-sign-cue">${escapeHtml(sc.cue || '')}</div>
+          ${sc.greek ? `<div class="wb-sign-greek" lang="el">${escapeHtml(sc.greek)}</div>` : `<div class="wb-sign-topic">${escapeHtml(sc.topic || '')}</div>`}
+          ${sc.greek && sc.topic ? `<div class="wb-sign-cue">${escapeHtml(sc.topic)}</div>` : (sc.cue ? `<div class="wb-sign-cue">${escapeHtml(sc.cue)}</div>` : '')}
         </div>`).join('')}
       </div>` : '';
 
@@ -1478,6 +1569,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       </div>` : '';
 
       return `<div class="wb-writing-studio">
+        ${incomingEmailHtml}
+        ${photoHtml}
+        ${timetableHtml}
         ${surveyHtml}
         ${signsHtml}
         ${bankHtml}
@@ -1959,18 +2053,139 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
       }
 
+      // --- INTERACTION MODE D2: Landforms Geography Table (Unit 1 A2) ---
+      if (array(activity.landforms).length) {
+        const inputs = [...card.querySelectorAll('[data-landform-input]')];
+
+        card.querySelector(`[data-check-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {
+          attemptCount += 1;
+          let correct = 0;
+          inputs.forEach((inp, idx) => {
+            const val = normalise(inp.value);
+            const examples = (inp.dataset.examples || '').split('|||').filter(Boolean);
+            const exactMatch = examples.some(ex => val.includes(normalise(ex)) || normalise(ex).includes(val));
+            const ok = val.length >= 3;
+            inp.classList.toggle('is-correct', ok);
+            inp.classList.toggle('is-retry', !ok);
+            const stEl = card.querySelector(`[data-landform-status="${idx}"]`);
+            if (stEl) {
+              if (exactMatch && ok) {
+                stEl.innerHTML = '<span class="wb-fact-ok">✓ Great Greek geography example!</span>';
+              } else if (ok) {
+                stEl.innerHTML = `<span class="wb-fact-ok">✓ Recorded! Also see: ${escapeHtml(examples.slice(0, 3).join(', '))}</span>`;
+              } else {
+                stEl.innerHTML = '<span class="wb-fact-miss">Write a Greek geographical example (e.g. from your map).</span>';
+              }
+            }
+            if (ok) correct += 1;
+          });
+          showFeedback(correct, inputs.length, 'Well done! You completed the Greek Geography Landforms table.');
+        });
+
+        card.querySelector(`[data-retry-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {
+          inputs.forEach((inp, idx) => {
+            if (inp.classList.contains('is-retry')) {
+              inp.classList.remove('is-retry');
+              const stEl = card.querySelector(`[data-landform-status="${idx}"]`);
+              if (stEl) stEl.innerHTML = '';
+            }
+          });
+          inputs.find(i => !i.classList.contains('is-correct'))?.focus();
+        });
+
+        card.querySelector(`[data-reveal-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {
+          inputs.forEach((inp, idx) => {
+            const examples = (inp.dataset.examples || '').split('|||').filter(Boolean);
+            const stEl = card.querySelector(`[data-landform-status="${idx}"]`);
+            if (stEl) {
+              stEl.innerHTML = `<span class="wb-fact-model">🗺️ <strong>Examples:</strong> ${escapeHtml(examples.join(', '))}</span>`;
+            }
+          });
+          if (status) status.innerHTML = '<span class="wb-status-pill is-revealed">Examples shown</span>';
+          if (retry) retry.hidden = true;
+        });
+
+        card.querySelector(`[data-print-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => printWorkbookActivity(activity));
+        return;
+      }
+
+      // --- INTERACTION MODE D3: Adverbs / Question-Starters Sentence Builder (Unit 1 B4, B5) ---
+      if (array(activity.adverbs).length || array(activity.starters).length) {
+        const inputs = [...card.querySelectorAll('[data-builder-input]')];
+        const isQuestions = Boolean(array(activity.starters).length);
+
+        card.querySelector(`[data-check-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {
+          attemptCount += 1;
+          let correct = 0;
+          inputs.forEach((inp, idx) => {
+            const raw = inp.value.trim();
+            const val = normalise(raw);
+            const target = normalise(inp.dataset.targetWord || '');
+            const wordCount = val ? val.split(' ').length : 0;
+            const usesTarget = target ? val.includes(target) : true;
+            const ok = wordCount >= 3 && (isQuestions ? (usesTarget || raw.endsWith('?')) : usesTarget);
+            inp.classList.toggle('is-correct', ok);
+            inp.classList.toggle('is-retry', !ok);
+            const stEl = card.querySelector(`[data-builder-status="${idx}"]`);
+            if (stEl) {
+              if (ok) {
+                stEl.innerHTML = `<span class="wb-fact-ok">✓ Nice ${isQuestions ? 'question' : 'sentence'}!</span>`;
+              } else {
+                stEl.innerHTML = `<span class="wb-fact-miss">Write a full ${isQuestions ? `question with "${escapeHtml(inp.dataset.targetWord)}"` : `sentence using "${escapeHtml(inp.dataset.targetWord)}"`} (at least 3 words).</span>`;
+              }
+            }
+            if (ok) correct += 1;
+          });
+          showFeedback(correct, inputs.length, `Awesome! All ${inputs.length} ${isQuestions ? 'interview questions' : 'sentences'} look great.`);
+        });
+
+        card.querySelector(`[data-retry-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {
+          inputs.forEach((inp, idx) => {
+            if (inp.classList.contains('is-retry')) {
+              inp.classList.remove('is-retry');
+              const stEl = card.querySelector(`[data-builder-status="${idx}"]`);
+              if (stEl) stEl.innerHTML = '';
+            }
+          });
+          inputs.find(i => !i.classList.contains('is-correct'))?.focus();
+        });
+
+        card.querySelector(`[data-reveal-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {
+          inputs.forEach((inp, idx) => {
+            const stEl = card.querySelector(`[data-builder-status="${idx}"]`);
+            if (stEl && inp.dataset.model) {
+              stEl.innerHTML = `<span class="wb-fact-model">🌟 <strong>Model:</strong> ${escapeHtml(inp.dataset.model)}</span>`;
+            }
+          });
+          if (status) status.innerHTML = '<span class="wb-status-pill is-revealed">Model answers shown</span>';
+          if (retry) retry.hidden = true;
+        });
+
+        card.querySelector(`[data-print-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => printWorkbookActivity(activity));
+        return;
+      }
+
       // --- INTERACTION MODE E: Two-Part Warm-up (opening_page) ---
       if (activity.part1 && activity.part2) {
         const inp1 = card.querySelector('[data-warmup-input="1"]');
         const inp2 = card.querySelector('[data-warmup-input="2"]');
         const modelBox = card.querySelector(`[data-model-box="${CSS.escape(activity.id)}"]`);
+        const langPreview = card.querySelector('[data-lang-preview]');
 
         card.querySelectorAll('[data-warmup-chip]').forEach(ch => {
           ch.addEventListener('click', () => {
-            const word = ch.dataset.warmupChip;
             ch.classList.toggle('is-selected');
             const selected = [...card.querySelectorAll('[data-warmup-chip].is-selected')].map(b => b.dataset.warmupChip);
             if (inp1) inp1.value = selected.join(', ');
+          });
+        });
+
+        card.querySelectorAll('[data-lang-btn]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            card.querySelectorAll('[data-lang-btn]').forEach(b => b.classList.remove('is-selected'));
+            btn.classList.add('is-selected');
+            if (langPreview) langPreview.innerHTML = `<strong>🌍</strong> ${escapeHtml(btn.dataset.langBtn)}`;
+            if (inp2) inp2.value = btn.dataset.langBtn;
           });
         });
 
@@ -1993,7 +2208,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           inp1?.classList.toggle('is-retry', !ok1);
           inp2?.classList.toggle('is-correct', ok2);
           inp2?.classList.toggle('is-retry', !ok2);
-          showFeedback((ok1 ? 1 : 0) + (ok2 ? 1 : 0), 2, 'Great warm-up! You are ready to explore Unit 2.');
+          showFeedback((ok1 ? 1 : 0) + (ok2 ? 1 : 0), 2, `Great warm-up! You are ready to explore Unit ${unitNum}.`);
         });
 
         card.querySelector(`[data-reveal-activity="${CSS.escape(activity.id)}"]`)?.addEventListener('click', () => {

@@ -59,7 +59,9 @@
             "mountain": "гора (gora)"
           }
         ]
-      }
+      },
+      "section": "Warm-up",
+      "hints": "Tap countries/people ideas in Part 1 and click any European language in Part 2 to discover river & mountain."
     },
     {
       "id": "a1",
@@ -109,7 +111,9 @@
           "country": "America",
           "nationality": "American"
         }
-      ]
+      ],
+      "section": "A. Vocabulary",
+      "hints": "Match each country with its nationality suffix (-ish, -ian, -ese, -an, -k, -ch)."
     },
     {
       "id": "a2",
@@ -211,7 +215,9 @@
           ],
           "greek_term": "κόλπος"
         }
-      ]
+      ],
+      "section": "A. Vocabulary",
+      "hints": "Use Greek geography examples you know from your map (e.g. Olympus, Crete, Aliakmon, Prespa)."
     },
     {
       "id": "a3",
@@ -268,7 +274,9 @@
           ]
         }
       ],
-      "teacher_note": "Fidelity note: Retains the complete 8-word bank from printed Workbook p. 2 with 4 intentional pedagogical distractors to prevent process-of-elimination guessing."
+      "teacher_note": "Fidelity note: Retains the complete 8-word bank from printed Workbook p. 2 with 4 intentional pedagogical distractors to prevent process-of-elimination guessing.",
+      "section": "A. Vocabulary",
+      "hints": "Drag or tap the matching school subject from the 8-word bank under each picture."
     },
     {
       "id": "b1-I",
@@ -378,7 +386,9 @@
           ],
           "key_answer": "is running"
         }
-      ]
+      ],
+      "section": "B. Grammar",
+      "hints": "Actions happening NOW use Present Continuous: am / is / are + verb-ing (e.g. is watching, are sitting)."
     },
     {
       "id": "b1-II",
@@ -556,7 +566,9 @@
           ],
           "key_answer": "stretches"
         }
-      ]
+      ],
+      "section": "B. Grammar",
+      "hints": "Daily routines use Present Simple: add -s/-es for he/she/it, or use don’t/doesn’t + base verb for negatives."
     },
     {
       "id": "b2",
@@ -625,7 +637,7 @@
             "I'm making",
             "I am making"
           ],
-          "key_answer": "I’m making"
+          "key_answer": "am making"
         },
         {
           "id": "b2_5",
@@ -650,9 +662,12 @@
             "I'm putting",
             "I am putting"
           ],
-          "key_answer": "I’m putting"
+          "key_answer": "am putting"
         }
-      ]
+      ],
+      "section": "B. Grammar",
+      "tense": "Present Simple vs Present Continuous",
+      "hints": "Signal words: always / usually → Present Simple; at the moment / tonight → Present Continuous."
     },
     {
       "id": "b3",
@@ -742,7 +757,10 @@
           ],
           "key_answer": "'m listening"
         }
-      ]
+      ],
+      "section": "B. Grammar",
+      "tense": "Present Simple vs Present Continuous",
+      "hints": "Look for time markers: always / usually (Present Simple) vs today / right now (Present Continuous)."
     },
     {
       "id": "b4",
@@ -767,7 +785,9 @@
         "I always go to the beach in August.",
         "I sometimes visit my grandparents in the village.",
         "I rarely watch television when the weather is sunny."
-      ]
+      ],
+      "section": "B. Grammar",
+      "hints": "Place the adverb of frequency BEFORE the main verb (e.g. I usually swim in summer)."
     },
     {
       "id": "b5",
@@ -789,7 +809,9 @@
         "When are you releasing your next album or playing your next match?",
         "What is your daily training routine?",
         "How do you prepare for a big match or concert?"
-      ]
+      ],
+      "section": "B. Grammar",
+      "hints": "Start each interview question with the Wh- word (Who/Where/When/What/How) + auxiliary verb (do/are/is)."
     },
     {
       "id": "c1",
@@ -873,7 +895,13 @@
           ],
           "model_answer": "Visitors can see Fort Knox across Penobscot Bay, the harbour, and the mile-long marina."
         }
-      ]
+      ],
+      "section": "C. Reading & Writing",
+      "email_meta": {
+        "from": "Nick (Bucksport, Maine, USA)",
+        "subject": "Greetings from Bucksport!"
+      },
+      "hints": "Scan Nick’s letter for Maine, Helen, tea/harbour, cold/snowy, paper mill, sports, and Fort Knox."
     },
     {
       "id": "c2",
@@ -978,7 +1006,8 @@
         "The local people are very...",
         "In my opinion, this is the best place because..."
       ],
-      "model_text": "Dear Tom,\nI'm so happy to be writing to you from Naxos, a beautiful island in the Aegean Sea! The weather is warm and sunny every day. Right now, my family and I are staying at a cosy hotel near Saint George beach. Yesterday we visited the ancient temple gate of Portara and the Venetian castle. The local people are exceptionally friendly and hospitable. In my opinion, Naxos is one of the most relaxing places in Greece. I never want to leave!\nBest wishes,\nKostas"
+      "model_text": "Dear Tom,\nI'm so happy to be writing to you from Naxos, a beautiful island in the Aegean Sea! The weather is warm and sunny every day. Right now, my family and I are staying at a cosy hotel near Saint George beach. Yesterday we visited the ancient temple gate of Portara and the Venetian castle. The local people are exceptionally friendly and hospitable. In my opinion, Naxos is one of the most relaxing places in Greece. I never want to leave!\nBest wishes,\nKostas",
+      "section": "C. Reading & Writing"
     },
     {
       "id": "c3",
@@ -1063,7 +1092,8 @@
         "My favourite subjects are...",
         "During breaks, we usually..."
       ],
-      "model_text": "Hi Jack,\nThanks for your great email! My school is also near my home in Athens. It has twelve bright classrooms, a modern computer lab, and a big courtyard with a basketball court. My teachers are all very kind, but Mrs Papadopoulou, our English teacher, is my favourite! My favourite subjects are English, Science, and Geography. We have English three times a week and we do exciting projects about other countries. During the break, my friends and I usually play basketball. What sports do you play?\nWrite back soon,\nKostas"
+      "model_text": "Hi Jack,\nThanks for your great email! My school is also near my home in Athens. It has twelve bright classrooms, a modern computer lab, and a big courtyard with a basketball court. My teachers are all very kind, but Mrs Papadopoulou, our English teacher, is my favourite! My favourite subjects are English, Science, and Geography. We have English three times a week and we do exciting projects about other countries. During the break, my friends and I usually play basketball. What sports do you play?\nWrite back soon,\nKostas",
+      "section": "C. Reading & Writing"
     },
     {
       "id": "d",
@@ -1128,7 +1158,8 @@
         "crystal clear water",
         "relaxing"
       ],
-      "model_text": "Look! Here I am on the beach. It’s a hot day and the beach is crowded. Two young girls are walking next to me. They are so beautiful! Out in the crystal clear sea, many children are swimming and splashing in the waves. Under the bright red and blue umbrellas, people are sunbathing and reading books. A boy is building a big sandcastle while his sister is playing with a colourful beach ball. We are having so much fun!"
+      "model_text": "Look! Here I am on the beach. It’s a hot day and the beach is crowded. Two young girls are walking next to me. They are so beautiful! Out in the crystal clear sea, many children are swimming and splashing in the waves. Under the bright red and blue umbrellas, people are sunbathing and reading books. A boy is building a big sandcastle while his sister is playing with a colourful beach ball. We are having so much fun!",
+      "section": "D. Speaking & Writing"
     },
     {
       "id": "e",
@@ -1244,7 +1275,8 @@
           ]
         }
       ],
-      "model_text": "Dear Peter,\nHere is my weekly school schedule in Greece! We go to school from Monday to Friday. Every morning from Monday to Thursday, we have two hours of Greek Language. On Monday, we also have Maths, Citizenship, Science, and History. On Tuesday, we have Music, Maths, PE, and Science. We have English three times a week—on Wednesday, Thursday, and Friday! On Wednesday we also do History and Maths. On Thursday we have Religion and Geography. Finally, on Friday we have PE, Art, Geography, English, Religion, and Olympic Education! Friday is my favourite day because we have Art and PE. How does this compare with your timetable in the UK?\nYour friend,\nKostas"
+      "model_text": "Dear Peter,\nHere is my weekly school schedule in Greece! We go to school from Monday to Friday. Every morning from Monday to Thursday, we have two hours of Greek Language. On Monday, we also have Maths, Citizenship, Science, and History. On Tuesday, we have Music, Maths, PE, and Science. We have English three times a week—on Wednesday, Thursday, and Friday! On Wednesday we also do History and Maths. On Thursday we have Religion and Geography. Finally, on Friday we have PE, Art, Geography, English, Religion, and Olympic Education! Friday is my favourite day because we have Art and PE. How does this compare with your timetable in the UK?\nYour friend,\nKostas",
+      "section": "E. Mediation"
     }
   ]
 }

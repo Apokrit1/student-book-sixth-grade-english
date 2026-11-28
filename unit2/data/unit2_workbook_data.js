@@ -397,15 +397,14 @@ window.UNIT2_WORKBOOK_DATA = {
       "title": "C. Mediation — Signs in a supermarket",
       "page": 16,
       "type": "open",
-      "instruction": "Explain five Greek supermarket signs to a friend from Australia, then write a shopping list.",
+      "instruction": "You are in a supermarket with a friend from Australia who cannot understand Greek. Explain what these five Greek supermarket signs mean in English.",
       "sign_cards": [
-        { "num": "1", "icon": "🥐", "topic": "Bakery sign", "cue": "Freshly made pastries" },
-        { "num": "2", "icon": "🎁", "topic": "1 + 1 Deal", "cue": "Buy one, get one free" },
-        { "num": "3", "icon": "🏷️", "topic": "Sports offer", "cue": "Tracksuits at half price" },
-        { "num": "4", "icon": "💳", "topic": "Checkout sign", "cue": "Credit cards accepted" },
-        { "num": "5", "icon": "⭐", "topic": "Daily promo", "cue": "Special offers today" }
+        { "num": "1", "icon": "🥐", "greek": "ΟΛΟΦΡΕΣΚΕΣ ΠΑΣΤΕΣ", "topic": "Bakery rack" },
+        { "num": "2", "icon": "🎁", "greek": "ΑΓΟΡΑΖΟΝΤΑΣ ΔΥΟ, ΤΟ ΕΝΑ ΔΩΡΟ (1 + 1 = 1)", "topic": "Special deal" },
+        { "num": "3", "icon": "🏷️", "greek": "ΟΙ ΦΟΡΜΕΣ ΓΥΜΝΑΣΤΙΚΗΣ ΣΗΜΕΡΑ ΣΤΗ ΜΙΣΗ ΤΙΜΗ!", "topic": "Sportswear" },
+        { "num": "4", "icon": "💳", "greek": "Δεχόμαστε Πιστωτικές Κάρτες", "topic": "Checkout" },
+        { "num": "5", "icon": "⭐", "greek": "ΜΕΓΑΛΕΣ ΠΡΟΣΦΟΡΕΣ ΣΗΜΕΡΑ", "topic": "Banner sign" }
       ],
-      "book_check": "The extracted Greek sign layout and OCR are incomplete. The digital activity presents the source signs as a mediation prompt and labels the answer meaning for teacher review; it does not invent missing sign text.",
       "checklist": [
         { "id": "pastries", "label": "Explain the sign about pastries.", "keywords": ["pastries", "freshly", "made"] },
         { "id": "offer", "label": "Explain buy one, get one free.", "keywords": ["buy", "one", "free"] },
