@@ -1722,6 +1722,45 @@ table.vocab-table td {
   color: var(--ink-soft);
 }
 
+.crossword-game-card .crossword-title-row {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.crossword-game-card .crossword-score {
+  color: var(--ink);
+}
+
+.crossword-game-card .clues-list {
+  padding-inline-start: 0;
+}
+
+.crossword-game-card .clue-item {
+  align-items: flex-start;
+  flex-direction: column;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.clue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.clue-actions button {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.clue-actions .clue-solve-btn.revealed {
+  background: var(--lime-tint) !important;
+  color: var(--ink) !important;
+  cursor: default;
+}
+
 .collocation-matcher-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1793,7 +1832,7 @@ table.vocab-table td {
 }
 
 @media (max-width: 650px) {
-  .collocation-game-card {
+  .collocation-game-card, .crossword-game-card {
     padding: 12px;
   }
 }

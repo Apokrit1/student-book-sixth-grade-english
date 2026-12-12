@@ -350,10 +350,25 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   function normaliseChallenge(value) {
     if (!value || typeof value !== 'object') return null;
-    const first = array(value.group_a || value.across);
-    const second = array(value.group_b || value.down);
-    if (!first.length && !second.length) return null;
-    return { title: value.title || 'Definitions Challenge', note: value.note || '', first, second };
+    const groups = [
+      { title: 'Clue Group A', entries: value.group_a || value.across },
+      { title: 'Clue Group B', entries: value.group_b || value.down },
+      { title: '', entries: Array.isArray(value) ? value : value.items }
+    ].map(({ title, entries }) => ({
+      title,
+      clues: array(entries).filter(Boolean).map(entry => ({
+        number: entry.number,
+        prompt: String(entry.clue || entry.prompt || '').trim(),
+        answer: String(entry.word || entry.answer || entry.correct || '').trim(),
+        wordId: entry.word_id
+      })).filter(({ prompt, answer }) => prompt && answer)
+    })).filter(group => group.clues.length);
+    if (!groups.length) return null;
+    return {
+      title: value.title || 'Guess the answer',
+      note: value.note || value.subtitle || value.description || '',
+      groups
+    };
   }
 
   function normaliseWriting(value) {
@@ -734,14 +749,33 @@ document.addEventListener('DOMContentLoaded', async () => {
           ${item.example ? `<p>${escapeHtml(item.example)}</p>` : ''}</dd>
       </div>`).join('')}</dl>
     </div>` : '';
-    const challengeHtml = challenge ? `<div class="crossword-game-card"><div class="game-header"><div class="crossword-title-row"><h3>🧠 ${escapeHtml(challenge.title)}</h3><span class="crossword-score" id="definitionScore">Solved: 0 / ${challenge.first.length + challenge.second.length}</span></div><p>${escapeHtml(challenge.note)}</p></div><div class="crossword-clues-columns">${challenge.first.length ? `<div class="clues-block"><h4>Clue Group A</h4><ul class="clues-list">${challenge.first.map((clue, index) => renderClue(clue, `a-${index}`)).join('')}</ul></div>` : ''}${challenge.second.length ? `<div class="clues-block"><h4>Clue Group B</h4><ul class="clues-list">${challenge.second.map((clue, index) => renderClue(clue, `b-${index}`)).join('')}</ul></div>` : ''}</div></div>` : '';
+    const challengeHtml = challenge ? `<div class="crossword-game-card">
+      <div class="game-header">
+        <div class="crossword-title-row">
+          <h3>${escapeHtml(challenge.title)}</h3>
+          <span class="crossword-score" id="definitionScore" role="status">Revealed: 0 / ${challenge.groups.reduce((total, group) => total + group.clues.length, 0)}</span>
+        </div>
+        ${challenge.note ? `<p>${escapeHtml(challenge.note)}</p>` : ''}
+      </div>
+      <div class="crossword-clues-columns">${challenge.groups.map(group => `<div class="clues-block">
+        ${group.title ? `<h4>${escapeHtml(group.title)}</h4>` : ''}
+        <ul class="clues-list">${group.clues.map(renderClue).join('')}</ul>
+      </div>`).join('')}</div>
+    </div>` : '';
     return `<div class="collocations-layout">${collocationHtml}${expressionHtml}${challengeHtml}</div>`;
   }
 
-  function renderClue(clue, index) {
-    const clean = String(clue.word || '').toLowerCase();
-    const item = vocabList.find(entry => entry.word.toLowerCase() === clean || entry.word.toLowerCase() === clean.replace(/s$/, ''));
-    return `<li class="clue-item" data-clue-index="${escapeAttribute(index)}"><span><strong>${escapeHtml(clue.number || '')}.</strong> ${escapeHtml(clue.clue || '')}</span><div>${item ? `<button class="audio-chip-btn clue-audio-btn" type="button" data-vocab-id="${escapeAttribute(item.id)}" data-word="${escapeAttribute(item.word)}">🔊 Hint</button>` : ''}<button class="clue-solve-btn" type="button" data-reveal-word="${escapeAttribute(clue.word || '')}">💡 Reveal Word</button></div></li>`;
+  function renderClue(clue) {
+    const answer = normalise(clue.answer);
+    const item = vocabList.find(entry => Number(entry.id) === clue.wordId)
+      || vocabList.find(entry => [answer, answer.replace(/s$/, '')].includes(normalise(entry.word)));
+    return `<li class="clue-item">
+      <span>${clue.number != null ? `<strong>${escapeHtml(clue.number)}.</strong> ` : ''}${escapeHtml(clue.prompt)}</span>
+      <div class="clue-actions">
+        ${item ? `<button class="audio-chip-btn clue-audio-btn" type="button" data-vocab-id="${escapeAttribute(item.id)}" data-word="${escapeAttribute(item.word)}">🔊 Hint</button>` : ''}
+        <button class="clue-solve-btn" type="button" data-reveal-word="${escapeAttribute(clue.answer)}">Reveal answer</button>
+      </div>
+    </li>`;
   }
 
   function setupCollocations() {
@@ -788,16 +822,18 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
       });
     }
-    let solved = 0;
-    document.querySelectorAll('.clue-item').forEach(row => {
-      row.querySelector('[data-reveal-word]')?.addEventListener('click', event => {
+    let revealed = 0;
+    const score = byId('definitionScore');
+    const revealButtons = document.querySelectorAll('#panel-collocations [data-reveal-word]');
+    revealButtons.forEach(button => {
+      button.addEventListener('click', event => {
         const button = event.currentTarget;
-        if (button.dataset.revealed) return;
-        button.dataset.revealed = 'true';
-        button.textContent = `✨ ${button.dataset.revealWord}`;
+        if (button.getAttribute('aria-disabled') === 'true') return;
+        button.textContent = button.dataset.revealWord;
         button.classList.add('revealed');
-        solved += 1;
-        byId('definitionScore').textContent = `Solved: ${solved} / ${document.querySelectorAll('.clue-item').length}`;
+        button.setAttribute('aria-disabled', 'true');
+        revealed += 1;
+        score.textContent = `Revealed: ${revealed} / ${revealButtons.length}`;
       });
     });
   }
