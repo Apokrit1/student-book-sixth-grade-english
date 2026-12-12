@@ -129,9 +129,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   function moduleShell(id, icon, title, description, bodyHtml, printSheet = '') {
-    return `<section id="panel-${escapeAttribute(id)}" class="v2-panel" role="tabpanel" data-module="${escapeAttribute(id)}" hidden>
+    return `<section id="panel-${escapeAttribute(id)}" class="v2-panel" aria-label="${escapeAttribute(title)}" data-module="${escapeAttribute(id)}" hidden>
       <div class="panel-header-box no-print">
-        <div><h2 class="panel-title">${escapeHtml(icon)} ${escapeHtml(title)}</h2><p class="panel-desc">${escapeHtml(description)}</p></div>
+        <div><h2 class="panel-title">${escapeHtml(title)}</h2><p class="panel-desc">${escapeHtml(description)}</p></div>
         ${printSheet ? `<div class="panel-actions"><button class="btn-print-module" type="button" data-print-module="${escapeAttribute(id)}" data-sheet="${escapeAttribute(printSheet)}"><span>📄</span> Print Worksheet ${escapeHtml(printSheet)}</button></div>` : ''}
       </div>
       <div class="module-body">${bodyHtml}</div>
@@ -150,7 +150,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const notes = array(v2Data.teacher_notes);
     const modules = [];
 
-    if (stories.length) modules.push({ id: 'stories', icon: '📚', title: 'Reading Dossiers', description: 'Explore each narrative, connected text, vocabulary, and real-world details.', render: renderStories });
+    if (stories.length) modules.push({ id: 'stories', icon: '📚', title: 'Read and listen', description: 'Choose a text. Tap a highlighted word for help.', render: renderStories });
     if (grammar && grammarHasContent(grammar)) modules.push({ id: 'grammar', icon: '🧪', title: 'Grammar Lab', description: grammar.title || grammar.theme || 'Discover language patterns and practise the target structures.', render: renderGrammar, printSheet: '2' });
     if (collocations.length || challenge) modules.push({ id: 'collocations', icon: '🧩', title: 'Words in Partnership', description: 'Match natural word partners and guess terms from their definitions.', render: renderCollocations, printSheet: '3' });
     if (writing) modules.push({ id: 'writing', icon: '✍️', title: 'Writing Workshop', description: writing.title || writing.genre || 'Build a guided text step by step and preview the finished page.', render: renderWriting, printSheet: '4' });
@@ -275,18 +275,44 @@ document.addEventListener('DOMContentLoaded', async () => {
     const tabs = byId('moduleTabs');
     const panels = byId('v2Panels');
     if (!tabs || !panels) return;
-    tabs.innerHTML = modules.map((module, index) => `<button class="v2-tab${index === 0 ? ' active' : ''}" type="button" role="tab" data-tab="${escapeAttribute(module.id)}" aria-selected="${index === 0 ? 'true' : 'false'}"><span class="tab-icon">${escapeHtml(module.icon)}</span> ${escapeHtml(module.title)}</button>`).join('');
+    const names = { stories: 'Read and listen', grammar: 'Grammar', collocations: 'Word pairs',
+      writing: 'Writing', practice: 'Practice', passport: 'What I can do', workbook: 'Workbook',
+      worksheets: 'Worksheets', notes: 'Teacher notes' };
+    const tools = document.createElement('details');
+    tools.className = 'lesson-tools';
+    tools.innerHTML = '<summary>Settings</summary>';
+    const display = byId('a11yBtn');
+    display.textContent = 'Display';
+    display.onclick = () => LearnerStore.openA11yModal();
+    tools.append(display, document.querySelector('.audio-settings-bar'), byId('topPrintPackBtn'));
+    const header = document.querySelector('.header-container');
+    header.innerHTML = `<div class="lesson-line"><a href="../index.html">← Units</a>
+      <h1>${escapeHtml(unitLabel())}</h1></div>`;
+    header.firstElementChild.append(tools);
+    tabs.className = 'lesson-line';
+    tabs.removeAttribute('role');
+    tabs.innerHTML = `<label for="activity">Activity</label>
+      <select id="activity">${modules.map(m => `<option value="${escapeAttribute(m.id)}">${escapeHtml(names[m.id] || m.title)}</option>`).join('')}</select>
+      <a href="companion.html">Vocabulary →</a>`;
+    header.append(tabs);
     panels.innerHTML = modules.map(module => moduleShell(module.id, module.icon, module.title, module.description, module.render(), module.printSheet || '')).join('');
-    activeModule = modules[0]?.id || '';
-    switchModule(activeModule, false);
-    tabs.addEventListener('click', event => {
-      const tab = event.target.closest('[data-tab]');
-      if (tab) switchModule(tab.dataset.tab, true);
-    });
+    const picker = byId('activity');
+    function openLocation() {
+      const requested = location.hash.slice(1);
+      const target = modules.find(m => m.id === requested) || modules[0];
+      if (target && activeModule !== target.id) switchModule(target.id, false);
+    }
+    openLocation();
+    picker.onchange = () => {
+      switchModule(picker.value, false);
+      location.hash = picker.value;
+    };
+    window.addEventListener('hashchange', openLocation);
     panels.addEventListener('click', event => {
       const printButton = event.target.closest('[data-print-module]');
       if (!printButton) return;
       switchModule('worksheets', false);
+      location.hash = 'worksheets';
       selectWorksheet(Number(printButton.dataset.sheet) || 1);
       setTimeout(() => window.print(), 150);
     });
@@ -301,20 +327,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
     byId('topPrintPackBtn')?.addEventListener('click', () => {
       switchModule('worksheets', false);
+      location.hash = 'worksheets';
       showAllWorksheetsForPrint();
       setTimeout(() => window.print(), 150);
     });
   }
 
   function switchModule(moduleId, scroll) {
-    if (!document.querySelector(`[data-tab="${CSS.escape(moduleId)}"]`)) return;
-    activeModule = moduleId;
-    document.querySelectorAll('.v2-tab').forEach(tab => {
-      const selected = tab.dataset.tab === moduleId;
-      tab.classList.toggle('active', selected);
-      tab.setAttribute('aria-selected', selected ? 'true' : 'false');
-      tab.tabIndex = selected ? 0 : -1;
-    });
+    const picker = byId('activity');
+    if (!Array.from(picker.options).some(option => option.value === moduleId)) return;
+    if (activeModule !== moduleId) stopAudio();
+    activeModule = picker.value = moduleId;
+    document.querySelector('.lesson-line a').href = '../index.html' + (moduleId === 'workbook' ? '#workbook' : '');
     document.querySelectorAll('.v2-panel').forEach(panel => {
       const selected = panel.dataset.module === moduleId;
       panel.classList.toggle('active', selected);
@@ -1001,7 +1025,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   function deriveWorksheets(data) {
     const sheets = [];
-    if (data.stories.length) sheets.push({ id: 1, title: 'Worksheet 1 · Reading & Context', lesson: 'Reading Dossiers', sections: [{ title: 'Comprehension & Vocabulary', prompt: 'Answer the reading questions and identify key target vocabulary from the dossier profiles.' }] });
+    if (data.stories.length) sheets.push({ id: 1, title: 'Worksheet 1 · Reading & Context', lesson: 'Read and listen', sections: [{ title: 'Comprehension & Vocabulary', prompt: 'Answer the reading questions and identify key target vocabulary from the dossier profiles.' }] });
     if (data.grammar) sheets.push({ id: 2, title: 'Worksheet 2 · Grammar in Action', lesson: 'Grammar Lab', sections: [{ title: 'Pattern Practice', prompt: 'Complete the pattern discovery exercises and form the correct grammatical structures.' }] });
     if (data.collocations.length || data.challenge) sheets.push({ id: 3, title: 'Worksheet 3 · Lexical Partnerships', lesson: 'Vocabulary Studio', sections: [{ title: 'Collocations & Clues', prompt: 'Match natural partners and solve definition clues.' }] });
     if (data.writing) sheets.push({ id: 4, title: 'Worksheet 4 · Writing Project', lesson: 'Writing Workshop', sections: [{ title: 'Guided Drafting', prompt: 'Follow the paragraph structure and write your response.' }] });
@@ -1197,18 +1221,20 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   function renderWorkbook() {
     if (!workbookActivities.length) return '<p>No workbook activities loaded.</p>';
-    const sections = [...new Set(workbookActivities.map(act => workbookSectionOf(act)))];
     return `<div class="workbook-module">
       <div class="wb-progress-banner no-print" id="wbProgressBanner">
         <div class="wb-progress-info">
-          <strong>📓 Interactive Workbook Progress</strong>
+          <strong>Workbook</strong>
           <span id="wbProgressCount">0 / ${workbookActivities.length} completed</span>
         </div>
         <div class="wb-progress-track"><div class="wb-progress-fill" id="wbProgressFill" style="width:0%"></div></div>
       </div>
-      <div class="wb-filters-bar no-print">
-        <button class="wb-filter-btn active" type="button" data-wb-filter="all">All (${workbookActivities.length})</button>
-        ${sections.map(sec => `<button class="wb-filter-btn" type="button" data-wb-filter="${escapeAttribute(sec)}">${escapeHtml(sec)}</button>`).join('')}
+      <div class="lesson-line no-print">
+        <button id="previousTask" aria-label="Previous activity">←</button>
+        <select id="task" aria-label="Workbook activity">
+          ${workbookActivities.map((a,i) => `<option value="${i}">${escapeHtml([a.page && 'p. ' + a.page, 'Activity ' + (a.number || i+1), a.title].filter(Boolean).join(' · '))}</option>`).join('')}
+        </select>
+        <button id="nextTask" aria-label="Next activity">→</button>
       </div>
       <div class="wb-cards-container" id="workbookCards">
         ${workbookActivities.map(activity => renderWorkbookCard(activity)).join('')}
@@ -1620,16 +1646,21 @@ document.addEventListener('DOMContentLoaded', async () => {
     const container = byId('workbookCards');
     if (!container) return;
 
-    const moduleRoot = container.closest('.workbook-module');
-    const filterBar = moduleRoot?.querySelector('.wb-filters-bar');
-    filterBar?.addEventListener('click', event => {
-      const button = event.target.closest('[data-wb-filter]');
-      if (!button) return;
-      filterBar.querySelectorAll('[data-wb-filter]').forEach(item => item.classList.toggle('active', item === button));
-      container.querySelectorAll('.wb-card').forEach(card => {
-        card.hidden = button.dataset.wbFilter !== 'all' && card.dataset.section !== button.dataset.wbFilter;
-      });
-    });
+    // Keep the original controls mounted so unfinished work survives navigation.
+    const cards = Array.from(container.children);
+    const task = byId('task');
+    const previous = byId('previousTask');
+    const next = byId('nextTask');
+    function showTask(index) {
+      cards.forEach((card, i) => { card.hidden = i !== index; });
+      task.selectedIndex = index;
+      previous.disabled = index === 0;
+      next.disabled = index === cards.length - 1;
+    }
+    previous.onclick = () => showTask(task.selectedIndex - 1);
+    next.onclick = () => showTask(task.selectedIndex + 1);
+    task.onchange = () => showTask(task.selectedIndex);
+    showTask(0);
 
     const savedProgress = loadWorkbookProgress();
     updateWorkbookProgressBar();
