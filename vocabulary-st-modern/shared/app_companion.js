@@ -102,6 +102,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Mode View Panels & Buttons
   const modeButtons = document.querySelectorAll('.mode-btn');
+  const filterRow = document.createElement("div");
   const viewPanels = {
     table: document.getElementById('viewTable'),
     cards: document.getElementById('viewCards'),
@@ -191,7 +192,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (audioCountEl) audioCountEl.textContent = vocabList.length * 6;
   }
 
-  // Populate category filter buttons with word counts & Leitner Spaced Review Filter
+  // Populate the word group selector with word counts & Leitner Spaced Review Filter
   function setupCategories() {
     if (!categoryPillsContainer) return;
     const counts = { all: vocabList.length };
@@ -203,28 +204,19 @@ document.addEventListener('DOMContentLoaded', async () => {
       ? LearnerStore.getDueCount(unitNum)
       : 0;
 
-    let html = `<button class="pill-btn ${activeCategory === 'all' ? 'active' : ''}" data-category="all">All Words (${vocabList.length})</button>`;
-
-    if (dueCount > 0) {
-      html += `<button class="pill-btn ${activeCategory === 'due' ? 'active' : ''}" data-category="due" style="border-color: #EA580C; color: #EA580C; font-weight: 800;">⏰ Due for Review (${dueCount})</button>`;
+    const filter = document.createElement('select');
+    filter.setAttribute('aria-label', 'Word group');
+    filter.add(new Option('All words (' + vocabList.length + ')', 'all'));
+    if (dueCount || activeCategory === 'due') filter.add(new Option('Review (' + dueCount + ')', 'due'));
+    for (const [name, count] of Object.entries(counts)) {
+      if (name !== 'all') filter.add(new Option(name + ' (' + count + ')', name));
     }
-
-    Object.keys(counts).forEach(cat => {
-      if (cat !== 'all') {
-        html += `<button class="pill-btn ${activeCategory === cat ? 'active' : ''}" data-category="${cat}">${cat} (${counts[cat]})</button>`;
-      }
-    });
-    categoryPillsContainer.innerHTML = html;
-
-    // Attach click events
-    categoryPillsContainer.querySelectorAll('.pill-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        categoryPillsContainer.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeCategory = btn.dataset.category;
-        filterVocabulary();
-      });
-    });
+    filter.value = activeCategory;
+    filter.onchange = () => {
+      activeCategory = filter.value;
+      filterVocabulary();
+    };
+    categoryPillsContainer.replaceChildren(filter);
   }
 
   // Highlight target word in example sentence
@@ -604,6 +596,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     document.addEventListener('keydown', (e) => {
       if (!viewPanels.cards || !viewPanels.cards.classList.contains('active')) return;
+      if (e.target.closest('input,select,textarea,button,summary')) return;
       if (e.code === 'Space') {
         e.preventDefault();
         isCardFlipped = !isCardFlipped;
@@ -1184,6 +1177,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         btn.setAttribute('aria-selected', 'true');
 
         const mode = btn.dataset.mode;
+        filterRow.hidden = !['table','cards'].includes(mode);
         Object.keys(viewPanels).forEach(key => {
           if (viewPanels[key]) {
             viewPanels[key].classList.toggle('active', key === mode);
@@ -1260,6 +1254,40 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
 
+  function simplifyHeader() {
+    const header = document.querySelector('#portalHeader .header-container');
+    const title = header.querySelector('h1');
+    title.textContent = 'Unit ' + unitNum + ': ' + title.textContent;
+    const tools = document.createElement('details');
+    tools.className = 'lesson-tools';
+    tools.innerHTML = '<summary>Settings</summary>';
+    a11yBtn.textContent = 'Display';
+    tools.append(a11yBtn, ...header.querySelectorAll('.search-filter-group > :not(.search-input-wrap)'));
+    const searchBox = header.querySelector('.search-input-wrap');
+    const modes = header.querySelector('.view-modes');
+    modes.hidden = true;
+    header.innerHTML = '<div class="lesson-line"><a href="../index.html#words">← Units</a></div>' +
+      '<div class="lesson-line"><label for="wordMode">Vocabulary</label><select id="wordMode"></select><a href="index.html">Coursebook →</a></div>';
+    header.firstElementChild.append(title, tools);
+    const picker = document.getElementById('wordMode');
+    const labels = { table:'Word list', cards:'Flashcards', quiz:'Listen and choose',
+      defQuiz:'Definitions', printable:'Print words', tts:'Export data' };
+    modeButtons.forEach(btn => picker.add(new Option(labels[btn.dataset.mode] || btn.textContent, btn.dataset.mode)));
+    picker.onchange = () => {
+      stopCurrentAudio();
+      modeButtons[picker.selectedIndex].click();
+    };
+    const filters = filterRow;
+    filters.className = 'lesson-line';
+    filters.append(searchBox, categoryPillsContainer);
+    header.append(modes, filters);
+  }
+  simplifyHeader();
   // Run initialization
   init();
+  if (location.hash === '#due' && categoryPillsContainer.querySelector('[value="due"]')) {
+    const filter = categoryPillsContainer.querySelector('select');
+    filter.value = 'due';
+    filter.onchange();
+  }
 });
