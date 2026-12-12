@@ -1714,30 +1714,88 @@ table.vocab-table td {
   color: var(--snow) !important;
 }
 
+.collocations-layout > :only-child {
+  grid-column: 1 / -1;
+}
+
+.collocation-game-card .game-header p {
+  color: var(--ink-soft);
+}
+
 .collocation-matcher-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   margin-top: 14px;
 }
 
+.matcher-column {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.matcher-column h4 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
 .matcher-item {
   background: var(--snow);
-  border: 2px solid var(--ink);
-  border-radius: 12px;
-  padding: 10px 14px;
+  color: var(--ink);
+  border: 1px solid #9db8b5;
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 6px 8px;
+  overflow-wrap: anywhere;
   font-weight: 700;
-  box-shadow: 0 3px 0 0 var(--ink);
   cursor: pointer;
 }
 
 .matcher-item.selected {
   background: var(--gold);
+  color: var(--ink);
 }
 
 .matcher-item.matched {
   background: var(--lime-tint);
-  opacity: 0.75;
+}
+
+.matcher-item.matched::after {
+  content: " ✓" / "";
+}
+
+.matcher-feedback:empty {
+  margin: 0;
+  padding: 0;
+}
+
+.collocation-expressions {
+  margin: 0;
+}
+
+.collocation-expressions > div + div {
+  border-top: 1px solid #cfdfda;
+  padding-top: 12px;
+  margin-top: 12px;
+}
+
+.collocation-expressions dt {
+  font-weight: 700;
+}
+
+.collocation-expressions dd {
+  margin: 4px 0 0;
+}
+
+.collocation-expressions p {
+  margin: 4px 0 0;
+}
+
+@media (max-width: 650px) {
+  .collocation-game-card {
+    padding: 12px;
+  }
 }
 
 .wb-gap-input, .wb-match-select, .wb-pupil-textarea, .step-textarea, #writingTopic, #writingAuthor {

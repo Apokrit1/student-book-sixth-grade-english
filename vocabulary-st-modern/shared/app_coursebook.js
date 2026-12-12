@@ -43,7 +43,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   let activePlayButton = null;
   let activeModule = '';
   let selectedWorksheet = 1;
-  let activeCollocation = null;
   let challengeMode = 'greek';
   let challengeQuestion = null;
   let challengeScore = 0;
@@ -152,7 +151,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (stories.length) modules.push({ id: 'stories', icon: '📚', title: 'Read and listen', description: 'Choose a text. Tap a highlighted word for help.', render: renderStories });
     if (grammar && grammarHasContent(grammar)) modules.push({ id: 'grammar', icon: '🧪', title: 'Grammar Lab', description: grammar.title || grammar.theme || 'Discover language patterns and practise the target structures.', render: renderGrammar, printSheet: '2' });
-    if (collocations.length || challenge) modules.push({ id: 'collocations', icon: '🧩', title: 'Words in Partnership', description: 'Match natural word partners and guess terms from their definitions.', render: renderCollocations, printSheet: '3' });
+    if (collocations.length || challenge) modules.push({ id: 'collocations', icon: '🧩', title: 'Word pairs', description: '', render: renderCollocations, printSheet: '3' });
     if (writing) modules.push({ id: 'writing', icon: '✍️', title: 'Writing Workshop', description: writing.title || writing.genre || 'Build a guided text step by step and preview the finished page.', render: renderWriting, printSheet: '4' });
     if (truthItems.length || vocabList.length >= 2) modules.push({ id: 'practice', icon: '🎧', title: 'Practice Arena', description: 'Check key facts and practise vocabulary with interactive audio challenges.', render: renderPractice });
     if (worksheets) modules.push({ id: 'worksheets', icon: '🖨️', title: 'Printable Worksheets', description: worksheets.title || 'Print the complete classroom worksheet pack.', render: renderWorksheets });
@@ -698,12 +697,45 @@ document.addEventListener('DOMContentLoaded', async () => {
     byId('gameCardDetail').textContent = [prompt.question, prompt.affirmative, prompt.negative].filter(Boolean).join(' • ');
   }
 
+  function collocationPairs() {
+    return array(v2Data.collocations).map(item => ({
+      left: String(item.verb || item.left || item.first || item.base || item.prefix || item.part_a || '').trim(),
+      right: String(item.partner || item.right || item.second || item.match || item.suffix || item.part_b || '').trim(),
+      example: item.example
+    })).filter(({ left, right }) => left && right);
+  }
+
   function renderCollocations() {
-    const collocations = array(v2Data.collocations);
+    const pairs = collocationPairs();
+    const expressions = array(v2Data.collocations).filter(item => item.expression || item.chunk);
     const challenge = normaliseChallenge(v2Data.definition_challenge || v2Data.crossword);
-    const collocationHtml = collocations.length ? `<div class="collocation-game-card"><div class="game-header"><h3>🔗 Collocation Matcher</h3><p>Choose each word and then its natural partner.</p></div><div class="collocation-matcher-grid" id="collocationMatcher">${collocations.map((item, index) => `<button class="matcher-item verb-item" type="button" data-collocation-id="${index}" data-collocation-type="left">${escapeHtml(item.verb || item.left || item.first || '')}</button>`).join('')}${collocations.map((item, index) => `<button class="matcher-item partner-item" type="button" data-collocation-id="${index}" data-collocation-type="right">${escapeHtml(item.partner || item.right || item.second || '')}</button>`).sort(() => Math.random() - 0.5).join('')}</div><div class="matcher-feedback" id="collocationFeedback" style="display:none;"></div></div>` : '';
+    const indices = pairs.map((_, index) => index);
+    const renderButtons = (order, side) => order.map(index => `<button class="matcher-item" type="button"
+      data-collocation-id="${index}" data-collocation-type="${side}" aria-pressed="false">${escapeHtml(pairs[index][side])}</button>`).join('');
+    const collocationHtml = pairs.length ? `<div class="collocation-game-card">
+      <div class="game-header"><h3>Match the words</h3><p>Choose a beginning, then choose its ending.</p></div>
+      <div class="matcher-feedback" id="collocationFeedback" role="status"></div>
+      <div class="collocation-matcher-grid" id="collocationMatcher">
+        <div class="matcher-column" role="group" aria-labelledby="matcherBeginnings">
+          <h4 id="matcherBeginnings">Beginnings</h4>
+          ${renderButtons(indices, 'left')}
+        </div>
+        <div class="matcher-column" role="group" aria-labelledby="matcherEndings">
+          <h4 id="matcherEndings">Endings</h4>
+          ${renderButtons(shuffleDeterministic(indices, `collocations-${unitNum}`), 'right')}
+        </div>
+      </div>
+    </div>` : '';
+    const expressionHtml = expressions.length ? `<div class="collocation-game-card">
+      <div class="game-header"><h3>Expressions in context</h3></div>
+      <dl class="collocation-expressions">${expressions.map(item => `<div>
+        <dt>${escapeHtml(item.expression || item.chunk)}</dt>
+        <dd>${[item.meaning && escapeHtml(item.meaning), (item.greek || item.meaning_gr) && el(item.greek || item.meaning_gr)].filter(Boolean).join(' · ')}
+          ${item.example ? `<p>${escapeHtml(item.example)}</p>` : ''}</dd>
+      </div>`).join('')}</dl>
+    </div>` : '';
     const challengeHtml = challenge ? `<div class="crossword-game-card"><div class="game-header"><div class="crossword-title-row"><h3>🧠 ${escapeHtml(challenge.title)}</h3><span class="crossword-score" id="definitionScore">Solved: 0 / ${challenge.first.length + challenge.second.length}</span></div><p>${escapeHtml(challenge.note)}</p></div><div class="crossword-clues-columns">${challenge.first.length ? `<div class="clues-block"><h4>Clue Group A</h4><ul class="clues-list">${challenge.first.map((clue, index) => renderClue(clue, `a-${index}`)).join('')}</ul></div>` : ''}${challenge.second.length ? `<div class="clues-block"><h4>Clue Group B</h4><ul class="clues-list">${challenge.second.map((clue, index) => renderClue(clue, `b-${index}`)).join('')}</ul></div>` : ''}</div></div>` : '';
-    return `<div class="collocations-layout">${collocations.length && challenge ? `${collocationHtml}${challengeHtml}` : collocationHtml || challengeHtml}</div>`;
+    return `<div class="collocations-layout">${collocationHtml}${expressionHtml}${challengeHtml}</div>`;
   }
 
   function renderClue(clue, index) {
@@ -715,33 +747,44 @@ document.addEventListener('DOMContentLoaded', async () => {
   function setupCollocations() {
     const matcher = byId('collocationMatcher');
     const feedback = byId('collocationFeedback');
-    const collocations = array(v2Data.collocations);
+    const pairs = collocationPairs();
+    let activeCollocation = null;
     if (matcher && feedback) {
       matcher.addEventListener('click', event => {
         const item = event.target.closest('[data-collocation-id]');
         if (!item || item.classList.contains('matched')) return;
         if (item.dataset.collocationType === 'left') {
-          matcher.querySelectorAll('.verb-item').forEach(button => button.classList.remove('selected'));
+          if (activeCollocation) {
+            activeCollocation.classList.remove('selected');
+            activeCollocation.setAttribute('aria-pressed', 'false');
+          }
           item.classList.add('selected');
+          item.setAttribute('aria-pressed', 'true');
           activeCollocation = item;
+          feedback.className = 'matcher-feedback';
+          feedback.textContent = 'Now choose an ending.';
           return;
         }
-        if (!activeCollocation) return;
+        if (!activeCollocation) {
+          feedback.className = 'matcher-feedback';
+          feedback.textContent = 'Choose a beginning first.';
+          return;
+        }
         const same = activeCollocation.dataset.collocationId === item.dataset.collocationId;
-        feedback.style.display = 'block';
         if (same) {
-          activeCollocation.classList.remove('selected');
-          activeCollocation.classList.add('matched');
-          item.classList.add('matched');
-          const col = collocations[Number(item.dataset.collocationId)];
+          for (const button of [activeCollocation, item]) {
+            button.classList.remove('selected');
+            button.classList.add('matched');
+            button.setAttribute('aria-pressed', 'true');
+            button.setAttribute('aria-disabled', 'true');
+          }
+          const pair = pairs[Number(item.dataset.collocationId)];
           feedback.className = 'matcher-feedback is-correct';
-          feedback.innerHTML = `Matched: <strong>${escapeHtml(col.verb || '')} ${escapeHtml(col.partner || '')}</strong>${col.example ? ` — ${escapeHtml(col.example)}` : ''}`;
+          feedback.innerHTML = `Matched: <strong>${escapeHtml(pair.left)} ${escapeHtml(pair.right)}</strong>${pair.example ? ` — ${escapeHtml(pair.example)}` : ''}`;
           activeCollocation = null;
         } else {
           feedback.className = 'matcher-feedback is-retry';
-          feedback.textContent = 'That partner does not naturally pair with this word. Try again.';
-          activeCollocation.classList.remove('selected');
-          activeCollocation = null;
+          feedback.textContent = 'Try a different ending.';
         }
       });
     }
