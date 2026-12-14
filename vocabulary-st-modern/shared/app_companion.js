@@ -51,6 +51,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Audio state
   let currentAudio = null;
+  let vocabSpeech = null;
   let currentPlayingBtn = null;
   let currentPlayingRow = null;
   let playAllQueue = [];
@@ -91,6 +92,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Helper function for dynamic audio paths based on selected voice
   function getAudioPath(type, padId) {
+    const revised = unitNum === '3' && vocabList.find(item => item.id === Number(padId));
+    if (revised && revised.updated_audio?.includes(type)) {
+      const field = type === 'def' ? 'definition_en' : type;
+      return 'vocab-tts:' + encodeURIComponent(revised[field]);
+    }
     const base = selectedVoice === 'neural' ? `../../unit${unitNum}/assets/audio_neural` : `../../unit${unitNum}/assets/audio`;
     switch (type) {
       case 'word': return `${base}/words/${padId}_word.mp3`;
@@ -347,6 +353,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   // ==========================================
 
   function stopCurrentAudio() {
+    if (vocabSpeech) {
+      vocabSpeech.onend = null;
+      vocabSpeech.onerror = null;
+      vocabSpeech = null;
+      window.speechSynthesis?.cancel();
+    }
     if (audioTimer) {
       clearTimeout(audioTimer);
       audioTimer = null;
@@ -419,8 +431,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (hudAudioTitle) hudAudioTitle.textContent = entry.title || 'Playback';
       if (hudPauseBtn) hudPauseBtn.textContent = '⏸';
 
-      currentAudio = new Audio(entry.src);
-      currentAudio.playbackRate = playbackRate;
 
       const advance = () => {
         if (playAllQueue.length) {
@@ -430,6 +440,27 @@ document.addEventListener('DOMContentLoaded', async () => {
           if (onComplete) onComplete();
         }
       };
+
+      if (entry.src?.startsWith('vocab-tts:')) {
+        const finishSpeech = () => {
+          vocabSpeech = null;
+          advance();
+        };
+        if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
+          finishSpeech();
+          return;
+        }
+        vocabSpeech = new SpeechSynthesisUtterance(decodeURIComponent(entry.src.slice('vocab-tts:'.length)));
+        vocabSpeech.lang = 'en-GB';
+        vocabSpeech.rate = playbackRate;
+        vocabSpeech.onend = finishSpeech;
+        vocabSpeech.onerror = finishSpeech;
+        window.speechSynthesis.speak(vocabSpeech);
+        return;
+      }
+
+      currentAudio = new Audio(entry.src);
+      currentAudio.playbackRate = playbackRate;
 
       currentAudio.onended = () => {
         if (currentAudio) {
@@ -1233,6 +1264,16 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (hudPauseBtn) {
       hudPauseBtn.addEventListener('click', () => {
+        if (vocabSpeech) {
+          if (window.speechSynthesis.paused) {
+            window.speechSynthesis.resume();
+            hudPauseBtn.textContent = '⏸';
+          } else {
+            window.speechSynthesis.pause();
+            hudPauseBtn.textContent = '▶';
+          }
+          return;
+        }
         if (!currentAudio) return;
         if (currentAudio.paused) {
           currentAudio.play();
