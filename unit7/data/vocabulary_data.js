@@ -186,7 +186,7 @@ window.VOCABULARY_DATA = [
     "ipa": "/ˈdrɑːmə/",
     "meaning_gr": "δράμα, θεατρικό έργο",
     "definition_en": "A serious play or show made for actors on a stage.",
-    "example": "She loves acting in drama classes every Tuesday afternoon."
+    "example": "We watched a drama about a family that lost its home."
   },
   {
     "id": 22,
@@ -230,7 +230,7 @@ window.VOCABULARY_DATA = [
     "part_of_speech": "noun",
     "ipa": "/ˈfriːstaɪl/",
     "meaning_gr": "ελεύθερο (κολύμβηση)",
-    "definition_en": "A swimming race where swimmers can choose any way to swim.",
+    "definition_en": "A swimming event in which swimmers can choose how to swim; most use the front crawl.",
     "example": "He holds the national record for the hundred metre freestyle race."
   },
   {
@@ -248,8 +248,8 @@ window.VOCABULARY_DATA = [
     "part_of_speech": "noun",
     "ipa": "/ˈfɪɡə/",
     "meaning_gr": "αριθμός, νούμερο",
-    "definition_en": "A number or amount that you see in an official paper.",
-    "example": "The official paper shows a big figure for school sports medals."
+    "definition_en": "A number that shows an amount or a total.",
+    "example": "The report gives a figure of 200 pupils for the school."
   },
   {
     "id": 29,
@@ -356,8 +356,8 @@ window.VOCABULARY_DATA = [
     "part_of_speech": "noun",
     "ipa": "/ˌpærəˈlɪmpɪks/",
     "meaning_gr": "Παραολυμπιακοί Αγώνες",
-    "definition_en": "An international sports event for athletes with special physical needs.",
-    "example": "He won two gold medals at the Paralympics in swimming."
+    "definition_en": "An international sports event for athletes with eligible disabilities.",
+    "example": "He won two gold medals in swimming at the Paralympics."
   },
   {
     "id": 41,
@@ -383,7 +383,7 @@ window.VOCABULARY_DATA = [
     "part_of_speech": "noun",
     "ipa": "/prəˈdʌkʃn/",
     "meaning_gr": "παραγωγή, θεατρικό ανέβασμα",
-    "definition_en": "The making of a play, film, or music show.",
+    "definition_en": "The making or staging of a play, film, or show; also, the play, film, or show that is made.",
     "example": "The school drama club prepared a great theatre production."
   },
   {
@@ -445,9 +445,9 @@ window.VOCABULARY_DATA = [
     "word": "skewer",
     "part_of_speech": "noun",
     "ipa": "/ˈskjuːə/",
-    "meaning_gr": "σουβλάκι (ξυλάκι / καλαμάκι)",
+    "meaning_gr": "ξύλινο ή μεταλλικό καλαμάκι για σουβλάκια",
     "definition_en": "A long thin piece of wood or metal used to hold food.",
-    "example": "He cooked delicious meat pieces on a wooden skewer during the picnic."
+    "example": "He cooked pieces of meat on a wooden skewer."
   },
   {
     "id": 51,

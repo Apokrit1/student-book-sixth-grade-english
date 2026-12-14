@@ -1,1 +1,1 @@
-unit pice
+unit price

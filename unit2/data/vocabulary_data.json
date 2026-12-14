@@ -7,7 +7,7 @@
     "der": "Der: bagginess (n)",
     "emoji": "👖",
     "meaning_gr": "χαλαρός, φαρδύς",
-    "definition_en": "larger than the body and easy to wear",
+    "definition_en": "very loose and wide, especially when talking about clothes",
     "example": "This baggy skirt is comfortable.",
     "category": "Clothes"
   },
@@ -92,7 +92,7 @@
     "emoji": "🥛",
     "meaning_gr": "γαλακτοκομικά προϊόντα, γαλακτοπωλείο",
     "definition_en": "milk, cheese, butter and similar foods",
-    "example": "We buy milk at the dairy.",
+    "example": "Some people avoid dairy, such as milk and cheese.",
     "category": "Food"
   },
   {
@@ -163,7 +163,7 @@
     "der": "Der: model (v)",
     "emoji": "🧍",
     "meaning_gr": "μοντέλο μόδας",
-    "definition_en": "a person who shows clothes to customers",
+    "definition_en": "a person who wears clothes to show them to other people",
     "example": "The fashion model is wearing a sweater.",
     "category": "Fashion"
   },
@@ -187,7 +187,7 @@
     "der": "Der: fly (v)",
     "emoji": "📄",
     "meaning_gr": "διαφημιστικό φυλλάδιο",
-    "definition_en": "a printed sheet with pictures and prices for shops",
+    "definition_en": "a printed sheet that gives information or advertises something",
     "example": "Read the flyer before you shop.",
     "category": "Shops"
   },
@@ -198,8 +198,8 @@
     "pos": "(n pl)",
     "der": "Der: fruit (n), flan (n)",
     "emoji": "🥧",
-    "meaning_gr": "τάρτα φρούτων",
-    "definition_en": "sweet cakes with a soft fruit filling",
+    "meaning_gr": "τάρτες φρούτων",
+    "definition_en": "sweet tarts made with fruit",
     "example": "The bakery sells fresh fruit flans.",
     "category": "Food",
     "image_prompt": "one slice of fruit flan on a plain white background, flat vector illustration, no text"
@@ -259,7 +259,7 @@
     "pos": "(v)",
     "der": "Der: matching (adj), match (n)",
     "emoji": "🧦",
-    "meaning_gr": "ταιριάζει, συνδυάζεται",
+    "meaning_gr": "ταιριάζω, συνδυάζομαι",
     "definition_en": "to look right with something else",
     "example": "These shoes match her skirt.",
     "category": "Clothes"
@@ -319,7 +319,7 @@
     "pos": "(n)",
     "der": "Der: pair (n)",
     "emoji": "👟",
-    "meaning_gr": "αθλητικά παπούτσια, σνίκερς",
+    "meaning_gr": "ζευγάρι αθλητικά παπούτσια, ζευγάρι σνίκερς",
     "definition_en": "shoes for sport, one for each foot",
     "example": "My new pair of sneakers is very comfortable.",
     "category": "Clothes",
@@ -345,7 +345,7 @@
     "der": "Der: pork (n), chop (n)",
     "emoji": "🥓",
     "meaning_gr": "χοιρινές μπριζόλες",
-    "definition_en": "pieces of meat from a pig",
+    "definition_en": "thick slices of pork, usually with a bone",
     "example": "We have pork chops for dinner.",
     "category": "Food"
   },
@@ -357,8 +357,8 @@
     "der": "Der: poultry (adj)",
     "emoji": "🐔",
     "meaning_gr": "πουλερικά",
-    "definition_en": "birds that we keep for eggs or meat",
-    "example": "Poultry is in the meat section.",
+    "definition_en": "birds kept for eggs or meat, or meat from these birds",
+    "example": "The shop sells poultry such as chicken and turkey.",
     "category": "Food"
   },
   {
@@ -381,7 +381,7 @@
     "der": "Der: receive (v)",
     "emoji": "🧾",
     "meaning_gr": "απόδειξη",
-    "definition_en": "a paper that shows what you pay",
+    "definition_en": "a record that shows what you bought and how much you paid",
     "example": "Keep the receipt after you pay.",
     "category": "Shopping"
   },
@@ -417,7 +417,7 @@
     "der": "Der: skirt (v)",
     "emoji": "👗",
     "meaning_gr": "φούστα",
-    "definition_en": "a woman's clothes for the lower body",
+    "definition_en": "a piece of clothing that hangs down from the waist and does not have separate legs",
     "example": "She is wearing a short skirt.",
     "category": "Clothes"
   },
@@ -453,8 +453,8 @@
     "der": "Der: sub- (prefix), total (n)",
     "emoji": "🧮",
     "meaning_gr": "υποσύνολο",
-    "definition_en": "the cost of one line before the final amount",
-    "example": "The subtotal is less than the total.",
+    "definition_en": "the sum of some amounts before other amounts are added",
+    "example": "The subtotal is ten euros before we add the two-euro delivery charge.",
     "category": "Shopping"
   },
   {
@@ -464,7 +464,7 @@
     "pos": "(v)",
     "der": "Der: suit (v), suitable (adj)",
     "emoji": "🧑‍💼",
-    "meaning_gr": "ταιριάζει",
+    "meaning_gr": "ταιριάζω σε κάποιον, μου πάει",
     "definition_en": "to look right for someone",
     "example": "This colour suits you.",
     "category": "Clothes"
@@ -549,20 +549,20 @@
     "der": "Der: turkeys (n pl)",
     "emoji": "🦃",
     "meaning_gr": "γαλοπούλα",
-    "definition_en": "a large bird that we eat for a special meal",
+    "definition_en": "a large bird, or the meat from this bird",
     "example": "We eat turkey at Christmas.",
     "category": "Food"
   },
   {
     "id": 47,
     "word": "unit price",
-    "ipa": "[ˈjuːnɪt paɪs]",
+    "ipa": "[ˈjuːnɪt praɪs]",
     "pos": "(n)",
     "der": "Der: unit (n), price (n)",
     "emoji": "🏷️",
     "meaning_gr": "τιμή μονάδας",
-    "definition_en": "the price of one thing in a shop",
-    "example": "The unit price of the apples is one euro.",
+    "definition_en": "the price for one item or for one set amount, such as a kilo",
+    "example": "The unit price of these apples is one euro per kilo.",
     "category": "Shopping",
     "pending_errata": "E2"
   },

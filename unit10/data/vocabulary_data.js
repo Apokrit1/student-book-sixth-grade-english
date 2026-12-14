@@ -44,7 +44,7 @@ window.VOCABULARY_DATA = [
     "emoji": "👍",
     "meaning_gr": "εγκρίνω, επικροτώ",
     "definition_en": "to think that something is good and right",
-    "example": "The director smiled to approve the new scene in the film.",
+    "example": "The director approved of the changes to the film.",
     "category": "action"
   },
   {
@@ -68,7 +68,7 @@ window.VOCABULARY_DATA = [
     "emoji": "📚",
     "meaning_gr": "μπεστ-σέλερ, ευπώλητο βιβλίο",
     "definition_en": "a popular book that very many people buy",
-    "example": "Her new mystery story is a bestseller in one week.",
+    "example": "Her new mystery book became a bestseller in just one week.",
     "category": "books"
   },
   {
@@ -163,7 +163,7 @@ window.VOCABULARY_DATA = [
     "der": "development (n)",
     "emoji": "📈",
     "meaning_gr": "αναπτύσσω, εξελίσσω",
-    "definition_en": "to grow or become bigger and more complete",
+    "definition_en": "to grow or improve, or to make something grow or improve",
     "example": "Good writers develop the story so people want to read more.",
     "category": "action"
   },
@@ -284,7 +284,7 @@ window.VOCABULARY_DATA = [
     "emoji": "🖼️",
     "meaning_gr": "εικονογράφηση, σκίτσο",
     "definition_en": "a picture in a book or magazine",
-    "example": "Each story has a picture with bright colours.",
+    "example": "Each story has a colourful illustration.",
     "category": "art"
   },
   {
@@ -296,7 +296,7 @@ window.VOCABULARY_DATA = [
     "emoji": "🧺",
     "meaning_gr": "ακατάστατος, βρώμικος",
     "definition_en": "dirty or untidy; not clean",
-    "example": "The artist room was messy with paper and paints.",
+    "example": "The artist's room was messy, with paper and paint everywhere.",
     "category": "appearance"
   },
   {
@@ -488,7 +488,7 @@ window.VOCABULARY_DATA = [
     "emoji": "🔘",
     "meaning_gr": "ανάβω / σβήνω (διακόπτη)",
     "definition_en": "to turn a light or machine on or off",
-    "example": "Please switch off the television before you go to bed.",
+    "example": "Switch on the television to watch the film, and switch it off when the film ends.",
     "category": "action"
   },
   {
@@ -515,5 +515,4 @@ window.VOCABULARY_DATA = [
     "example": "Every viewer smiled when the film had a happy end.",
     "category": "media"
   }
-]
-;
+];
