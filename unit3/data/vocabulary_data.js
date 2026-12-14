@@ -20,8 +20,11 @@ window.VOCABULARY_DATA = [
     "emoji": "😰",
     "meaning_gr": "ανήσυχος, αγχωμένος",
     "definition_en": "feeling worried because something bad might happen",
-    "example": "She is worried and nervous before a big test.",
-    "category": "Feelings"
+    "example": "She feels anxious before a big test.",
+    "category": "Feelings",
+    "updated_audio": [
+      "example"
+    ]
   },
   {
     "id": 3,
@@ -32,8 +35,11 @@ window.VOCABULARY_DATA = [
     "emoji": "🗣️",
     "meaning_gr": "μαλώνω, διαφωνώ",
     "definition_en": "to speak angrily with someone when you disagree",
-    "example": "The two boys talk angrily about the game.",
-    "category": "Actions"
+    "example": "The two boys often argue about the game.",
+    "category": "Actions",
+    "updated_audio": [
+      "example"
+    ]
   },
   {
     "id": 4,
@@ -55,9 +61,12 @@ window.VOCABULARY_DATA = [
     "der": "Der: caver (n)",
     "emoji": "🕳️",
     "meaning_gr": "σπηλιά",
-    "definition_en": "a large dark hole in a hill or mountain",
+    "definition_en": "a natural hole in rock or in the ground",
     "example": "The bear sleeps inside a dark cave.",
-    "category": "Places"
+    "category": "Places",
+    "updated_audio": [
+      "def"
+    ]
   },
   {
     "id": 6,
@@ -67,9 +76,12 @@ window.VOCABULARY_DATA = [
     "der": "Pl: coins (n)",
     "emoji": "🪙",
     "meaning_gr": "νόμισμα, κέρμα",
-    "definition_en": "a piece of metal money used to buy things",
+    "definition_en": "a small, usually round piece of metal money",
     "example": "He found a silver coin on the street.",
-    "category": "Objects"
+    "category": "Objects",
+    "updated_audio": [
+      "def"
+    ]
   },
   {
     "id": 7,
@@ -80,8 +92,11 @@ window.VOCABULARY_DATA = [
     "emoji": "🛋️",
     "meaning_gr": "άνετος, ζεστός",
     "definition_en": "warm, comfortable, and pleasant to be in",
-    "example": "We sat in a warm room by the fire.",
-    "category": "Places"
+    "example": "We sat in a cosy room by the fire.",
+    "category": "Places",
+    "updated_audio": [
+      "example"
+    ]
   },
   {
     "id": 8,
@@ -92,8 +107,11 @@ window.VOCABULARY_DATA = [
     "emoji": "🦊",
     "meaning_gr": "πονηρός, πανούργος",
     "definition_en": "clever at getting what you want by tricking others",
-    "example": "The clever cat walked into the warm house.",
-    "category": "Character"
+    "example": "The cunning fox tricked the birds into leaving their food.",
+    "category": "Character",
+    "updated_audio": [
+      "example"
+    ]
   },
   {
     "id": 9,
@@ -103,9 +121,12 @@ window.VOCABULARY_DATA = [
     "der": "Der: delicately (adv)",
     "emoji": "🌸",
     "meaning_gr": "ευαίσθητος, λεπτός",
-    "definition_en": "small, light, and easy to break or hurt",
+    "definition_en": "easy to break or damage",
     "example": "The cup is made of delicate glass.",
-    "category": "Appearance"
+    "category": "Appearance",
+    "updated_audio": [
+      "def"
+    ]
   },
   {
     "id": 10,
@@ -127,9 +148,13 @@ window.VOCABULARY_DATA = [
     "der": "Der: disgust (n)",
     "emoji": "🤢",
     "meaning_gr": "αηδιαστικός",
-    "definition_en": "so bad and dirty that it makes you feel sick",
-    "example": "The dirty water has a bad smell.",
-    "category": "Appearance"
+    "definition_en": "extremely unpleasant, often enough to make you feel sick",
+    "example": "The water in the bucket had a disgusting smell.",
+    "category": "Appearance",
+    "updated_audio": [
+      "def",
+      "example"
+    ]
   },
   {
     "id": 12,
@@ -139,9 +164,12 @@ window.VOCABULARY_DATA = [
     "der": "Der: diver (n)",
     "emoji": "🤿",
     "meaning_gr": "βουτώ",
-    "definition_en": "to jump head first into deep water",
+    "definition_en": "to jump into water, often head first",
     "example": "The boy likes to dive into the sea.",
-    "category": "Actions"
+    "category": "Actions",
+    "updated_audio": [
+      "def"
+    ]
   },
   {
     "id": 13,
@@ -151,9 +179,12 @@ window.VOCABULARY_DATA = [
     "der": "Pl: dragons (n)",
     "emoji": "🐉",
     "meaning_gr": "δράκος",
-    "definition_en": "a story monster with wings that breathes fire",
+    "definition_en": "an imaginary creature, often with wings, that may breathe fire",
     "example": "The green dragon flies over the mountain.",
-    "category": "Creatures"
+    "category": "Creatures",
+    "updated_audio": [
+      "def"
+    ]
   },
   {
     "id": 14,
@@ -163,15 +194,18 @@ window.VOCABULARY_DATA = [
     "der": "Pl: fairies (n)",
     "emoji": "🧚",
     "meaning_gr": "νεράιδα",
-    "definition_en": "a small creature with wings and magic in old stories",
+    "definition_en": "a small imaginary being with magic powers, often shown with wings",
     "example": "The fairy helps the kind girl in the forest.",
-    "category": "Creatures"
+    "category": "Creatures",
+    "updated_audio": [
+      "def"
+    ]
   },
   {
     "id": 15,
     "word": "fall in love",
     "ipa": "[fɔːl ɪn lʌv]",
-    "pos": "(phr v)",
+    "pos": "(v phr)",
     "der": "Past: fell in love",
     "emoji": "💖",
     "meaning_gr": "ερωτεύομαι",
@@ -200,8 +234,11 @@ window.VOCABULARY_DATA = [
     "emoji": "🔥",
     "meaning_gr": "φλόγες",
     "definition_en": "hot bright parts of a burning fire",
-    "example": "Bright fire rises into the dark night sky.",
-    "category": "Objects"
+    "example": "Bright flames rose from the campfire.",
+    "category": "Objects",
+    "updated_audio": [
+      "example"
+    ]
   },
   {
     "id": 18,
@@ -212,8 +249,11 @@ window.VOCABULARY_DATA = [
     "emoji": "🏃💨",
     "meaning_gr": "διαφεύγω, τρέπομαι σε φυγή",
     "definition_en": "to run away quickly from danger",
-    "example": "The small birds run away from danger.",
-    "category": "Actions"
+    "example": "The birds flee when they see the cat.",
+    "category": "Actions",
+    "updated_audio": [
+      "example"
+    ]
   },
   {
     "id": 19,
@@ -224,8 +264,11 @@ window.VOCABULARY_DATA = [
     "emoji": "👻",
     "meaning_gr": "τρομακτικός",
     "definition_en": "making someone feel afraid or scared",
-    "example": "He tells a scary story about a dark house.",
-    "category": "Feelings"
+    "example": "He told us a frightening story about a dark house.",
+    "category": "Feelings",
+    "updated_audio": [
+      "example"
+    ]
   },
   {
     "id": 20,
@@ -235,9 +278,12 @@ window.VOCABULARY_DATA = [
     "der": "Pl: goats (n)",
     "emoji": "🐐",
     "meaning_gr": "κατσίκα, γίδα",
-    "definition_en": "a farm animal that gives milk and climbs rocks",
+    "definition_en": "an animal with horns that people often keep for milk or meat",
     "example": "The white goat is on the green hill.",
-    "category": "Animals"
+    "category": "Animals",
+    "updated_audio": [
+      "def"
+    ]
   },
   {
     "id": 21,
@@ -259,9 +305,13 @@ window.VOCABULARY_DATA = [
     "der": "Der: hideously (adv)",
     "emoji": "👺",
     "meaning_gr": "απεχθής, απαίσιος, φρικτός",
-    "definition_en": "so ugly that it frightens people to see it",
-    "example": "The strange beast has an ugly face.",
-    "category": "Appearance"
+    "definition_en": "extremely ugly or unpleasant to look at",
+    "example": "The monster had a hideous face.",
+    "category": "Appearance",
+    "updated_audio": [
+      "def",
+      "example"
+    ]
   },
   {
     "id": 23,
@@ -272,8 +322,11 @@ window.VOCABULARY_DATA = [
     "emoji": "🐘",
     "meaning_gr": "τεράστιος",
     "definition_en": "extremely large in size or amount",
-    "example": "A huge ship sails on the water.",
-    "category": "Appearance"
+    "example": "A huge ship blocked our view of the harbour.",
+    "category": "Appearance",
+    "updated_audio": [
+      "example"
+    ]
   },
   {
     "id": 24,
@@ -283,21 +336,27 @@ window.VOCABULARY_DATA = [
     "der": "Sing: human (n)",
     "emoji": "🧑‍🤝‍🧑",
     "meaning_gr": "άνθρωποι",
-    "definition_en": "ordinary men, women, and children",
+    "definition_en": "people; members of the human species",
     "example": "Creatures in the story look like tiny humans.",
-    "category": "Creatures"
+    "category": "Creatures",
+    "updated_audio": [
+      "def"
+    ]
   },
   {
     "id": 25,
     "word": "keep vigil",
     "ipa": "[kiːp ˈvɪdʒɪl]",
-    "pos": "(phr v)",
+    "pos": "(v phr)",
     "der": "Past: kept vigil",
     "emoji": "👁️",
     "meaning_gr": "αγρυπνώ, φυλάω σκοπιά",
-    "definition_en": "to watch carefully all night to protect a place",
+    "definition_en": "to stay awake or keep watch, often at night",
     "example": "The soldiers keep vigil on the high wall.",
-    "category": "Actions"
+    "category": "Actions",
+    "updated_audio": [
+      "def"
+    ]
   },
   {
     "id": 26,
@@ -307,9 +366,12 @@ window.VOCABULARY_DATA = [
     "der": "Pl: knights (n)",
     "emoji": "🛡️",
     "meaning_gr": "ιππότης",
-    "definition_en": "a soldier on a horse in old stories",
+    "definition_en": "in the Middle Ages, a soldier of high rank who often fought on horseback",
     "example": "The brave knight rides to help the village.",
-    "category": "Character"
+    "category": "Character",
+    "updated_audio": [
+      "def"
+    ]
   },
   {
     "id": 27,
@@ -319,9 +381,12 @@ window.VOCABULARY_DATA = [
     "der": "Der: loyalty (n)",
     "emoji": "🤝",
     "meaning_gr": "πιστός, αφοσιωμένος",
-    "definition_en": "always supporting your friends and staying with them",
+    "definition_en": "always ready to support someone or something you care about",
     "example": "The loyal dog never leaves the boy.",
-    "category": "Character"
+    "category": "Character",
+    "updated_audio": [
+      "def"
+    ]
   },
   {
     "id": 28,
@@ -331,9 +396,13 @@ window.VOCABULARY_DATA = [
     "der": "Der: luxury (n)",
     "emoji": "💎",
     "meaning_gr": "πολυτελής",
-    "definition_en": "very comfortable, expensive, and beautiful",
-    "example": "They live in a beautiful and rich house.",
-    "category": "Places"
+    "definition_en": "very comfortable and expensive",
+    "example": "They stayed in a luxurious hotel with a pool.",
+    "category": "Places",
+    "updated_audio": [
+      "def",
+      "example"
+    ]
   },
   {
     "id": 29,
@@ -344,8 +413,11 @@ window.VOCABULARY_DATA = [
     "emoji": "👾",
     "meaning_gr": "τέρας",
     "definition_en": "a strange, frightening creature in stories",
-    "example": "The book tells a story about a friendly beast.",
-    "category": "Creatures"
+    "example": "The monster hid under the bridge.",
+    "category": "Creatures",
+    "updated_audio": [
+      "example"
+    ]
   },
   {
     "id": 30,
@@ -355,9 +427,12 @@ window.VOCABULARY_DATA = [
     "der": "Der: mood (n)",
     "emoji": "😒",
     "meaning_gr": "κυκλοθυμικός, κακόκεφος",
-    "definition_en": "changing feelings quickly from happy to angry or sad",
+    "definition_en": "often in a bad mood or changing moods quickly",
     "example": "He becomes moody when he is very tired.",
-    "category": "Character"
+    "category": "Character",
+    "updated_audio": [
+      "def"
+    ]
   },
   {
     "id": 31,
@@ -368,8 +443,11 @@ window.VOCABULARY_DATA = [
     "emoji": "😠",
     "meaning_gr": "κακός, δυσάρεστος",
     "definition_en": "unkind, bad, and not friendly to other people",
-    "example": "Do not say mean things to your friends.",
-    "category": "Character"
+    "example": "He made a nasty comment about her drawing.",
+    "category": "Character",
+    "updated_audio": [
+      "example"
+    ]
   },
   {
     "id": 32,
@@ -379,22 +457,29 @@ window.VOCABULARY_DATA = [
     "der": "Der: naughtiness (n)",
     "emoji": "😜",
     "meaning_gr": "άτακτος",
-    "definition_en": "doing bad things and not listening to rules",
+    "definition_en": "behaving badly or breaking rules, usually said of children",
     "example": "The naughty child does not listen to the teacher.",
-    "category": "Character"
+    "category": "Character",
+    "updated_audio": [
+      "def"
+    ]
   },
   {
     "id": 33,
-    "word": "orge",
+    "word": "ogre",
     "ipa": "[ˈəʊɡə]",
     "pos": "(n)",
-    "der": "Book print typo: ogre (n)",
+    "der": "Pl: ogres (n)",
     "emoji": "👹",
-    "meaning_gr": "δράκος, καλικάντζαρος, ανθρωποφάγος γίγαντας",
-    "definition_en": "a very big, cruel monster in children stories",
+    "meaning_gr": "άγριος γίγαντας, ανθρωποφάγος γίγαντας",
+    "definition_en": "a large, cruel monster in traditional stories",
     "example": "The cruel ogre lives in a dark stone castle.",
     "category": "Creatures",
-    "pending_errata": "E1: printed in Appendix V as 'orge' (typo for 'ogre'). The book pages print 'ogre'."
+    "pending_errata": "E1: printed in Appendix V as 'orge' (typo for 'ogre'). The book pages print 'ogre'.",
+    "updated_audio": [
+      "word",
+      "def"
+    ]
   },
   {
     "id": 34,
@@ -405,20 +490,27 @@ window.VOCABULARY_DATA = [
     "emoji": "👕",
     "meaning_gr": "υπερμεγέθης, πολύ μεγάλος",
     "definition_en": "much bigger than the usual size",
-    "example": "He wears a very large coat in winter.",
-    "category": "Appearance"
+    "example": "He wears an oversized coat that reaches his knees.",
+    "category": "Appearance",
+    "updated_audio": [
+      "example"
+    ]
   },
   {
     "id": 35,
     "word": "play tricks",
     "ipa": "[pleɪ trɪks]",
-    "pos": "(phr v)",
+    "pos": "(v phr)",
     "der": "Der: trickster (n)",
     "emoji": "🃏",
     "meaning_gr": "κάνω φάρσες, ξεγελάω",
-    "definition_en": "to do funny things to make people laugh",
-    "example": "Puck likes to make people laugh in the woods.",
-    "category": "Actions"
+    "definition_en": "to do things to fool someone, often as a joke",
+    "example": "Puck likes to play tricks on people in the forest.",
+    "category": "Actions",
+    "updated_audio": [
+      "def",
+      "example"
+    ]
   },
   {
     "id": 36,
@@ -441,8 +533,11 @@ window.VOCABULARY_DATA = [
     "emoji": "👸",
     "meaning_gr": "πριγκίπισσα",
     "definition_en": "the daughter of a king or queen",
-    "example": "The young girl is the daughter of a king.",
-    "category": "Character"
+    "example": "The princess lived in a castle with her parents.",
+    "category": "Character",
+    "updated_audio": [
+      "example"
+    ]
   },
   {
     "id": 38,
@@ -452,9 +547,13 @@ window.VOCABULARY_DATA = [
     "der": "Sing: ruin (n)",
     "emoji": "🏛️",
     "meaning_gr": "ερείπια",
-    "definition_en": "the broken stone parts of an old building",
-    "example": "We walk among the old broken buildings.",
-    "category": "Places"
+    "definition_en": "what is left of a building after it has fallen down or been destroyed",
+    "example": "We walked through the ruins of an old castle.",
+    "category": "Places",
+    "updated_audio": [
+      "def",
+      "example"
+    ]
   },
   {
     "id": 39,
@@ -464,9 +563,13 @@ window.VOCABULARY_DATA = [
     "der": "Der: savagely (adv)",
     "emoji": "🐺",
     "meaning_gr": "άγριος, βάναυσος",
-    "definition_en": "wild, fierce, and ready to hurt others",
-    "example": "The wild animal lives in the high mountains.",
-    "category": "Character"
+    "definition_en": "very violent or cruel",
+    "example": "In the story, a savage beast attacked the guards.",
+    "category": "Character",
+    "updated_audio": [
+      "def",
+      "example"
+    ]
   },
   {
     "id": 40,
@@ -475,10 +578,14 @@ window.VOCABULARY_DATA = [
     "pos": "(adj)",
     "der": "Der: shipwreck (n)",
     "emoji": "⛵",
-    "meaning_gr": "ναυαγός",
-    "definition_en": "lost on land after a boat is destroyed at sea",
-    "example": "The lost sailors reached the island shore.",
-    "category": "Myth & Stories"
+    "meaning_gr": "που έχει ναυαγήσει",
+    "definition_en": "left in danger or stranded after the ship you are travelling on is wrecked",
+    "example": "The shipwrecked sailors reached the shore.",
+    "category": "Myth & Stories",
+    "updated_audio": [
+      "def",
+      "example"
+    ]
   },
   {
     "id": 41,
@@ -488,9 +595,13 @@ window.VOCABULARY_DATA = [
     "der": "Past: spat",
     "emoji": "💨",
     "meaning_gr": "φτύνω, εκτοξεύω",
-    "definition_en": "to send water or food out of your mouth quickly",
-    "example": "The angry animal can send water from its mouth.",
-    "category": "Actions"
+    "definition_en": "to force liquid or something else out of your mouth",
+    "example": "The dragon could spit fire.",
+    "category": "Actions",
+    "updated_audio": [
+      "def",
+      "example"
+    ]
   },
   {
     "id": 42,
@@ -500,9 +611,13 @@ window.VOCABULARY_DATA = [
     "der": "Pl: sprites (n)",
     "emoji": "✨",
     "meaning_gr": "ξωτικό, πνεύμα",
-    "definition_en": "a small fairy creature that lives in nature",
-    "example": "Puck is a playful creature in the forest.",
-    "category": "Creatures"
+    "definition_en": "a small magical being in stories",
+    "example": "Puck is a playful sprite who lives in the forest.",
+    "category": "Creatures",
+    "updated_audio": [
+      "def",
+      "example"
+    ]
   },
   {
     "id": 43,
@@ -512,9 +627,13 @@ window.VOCABULARY_DATA = [
     "der": "Der: stormy (adj)",
     "emoji": "⛈️",
     "meaning_gr": "καταιγίδα",
-    "definition_en": "very bad weather with heavy rain and strong wind",
-    "example": "The bad weather brings rain and strong wind.",
-    "category": "Nature"
+    "definition_en": "a period of very bad weather with strong winds, often with heavy rain, snow, or thunder",
+    "example": "A storm brought heavy rain and strong winds.",
+    "category": "Nature",
+    "updated_audio": [
+      "def",
+      "example"
+    ]
   },
   {
     "id": 44,
@@ -525,8 +644,11 @@ window.VOCABULARY_DATA = [
     "emoji": "🔮",
     "meaning_gr": "υπερφυσικός",
     "definition_en": "connected with magic and not explained by nature or science",
-    "example": "Fairies have special magic in old tales.",
-    "category": "Myth & Stories"
+    "example": "In the story, the fairy has supernatural powers.",
+    "category": "Myth & Stories",
+    "updated_audio": [
+      "example"
+    ]
   },
   {
     "id": 45,
@@ -536,9 +658,13 @@ window.VOCABULARY_DATA = [
     "der": "Der: powerful (adj)",
     "emoji": "⚡",
     "meaning_gr": "δύναμη, εξουσία",
-    "definition_en": "the ability or energy to do great things",
-    "example": "The king has the ability to help everyone.",
-    "category": "Myth & Stories"
+    "definition_en": "the ability to do something or to make something happen",
+    "example": "The fairy has the power to turn invisible.",
+    "category": "Myth & Stories",
+    "updated_audio": [
+      "def",
+      "example"
+    ]
   },
   {
     "id": 46,
@@ -573,8 +699,11 @@ window.VOCABULARY_DATA = [
     "emoji": "👹",
     "meaning_gr": "άσχημος",
     "definition_en": "not pleasant to look at",
-    "example": "The strange beast has a scary face.",
-    "category": "Appearance"
+    "example": "The monster wore an ugly mask.",
+    "category": "Appearance",
+    "updated_audio": [
+      "example"
+    ]
   },
   {
     "id": 49,
@@ -584,9 +713,13 @@ window.VOCABULARY_DATA = [
     "der": "Opp: predictable (adj)",
     "emoji": "🎲",
     "meaning_gr": "απρόβλεπτος",
-    "definition_en": "likely to change suddenly so you cannot guess what happens",
-    "example": "The weather changes suddenly and is hard to guess.",
-    "category": "Character"
+    "definition_en": "hard to predict; you cannot easily tell what will happen next",
+    "example": "The weather here is unpredictable: it can change in minutes.",
+    "category": "Character",
+    "updated_audio": [
+      "def",
+      "example"
+    ]
   },
   {
     "id": 50,
@@ -595,10 +728,14 @@ window.VOCABULARY_DATA = [
     "pos": "(adj)",
     "der": "Der: viciously (adv)",
     "emoji": "🐺",
-    "meaning_gr": "μοχθηρός, μοχθηρός/άγριος",
-    "definition_en": "cruel, wild, and wanting to hurt other creatures",
-    "example": "The wild dog wants to attack the sheep.",
-    "category": "Character"
+    "meaning_gr": "μοχθηρός, βίαιος",
+    "definition_en": "violent or cruel",
+    "example": "A vicious dog chased the sheep.",
+    "category": "Character",
+    "updated_audio": [
+      "def",
+      "example"
+    ]
   },
   {
     "id": 51,
@@ -609,8 +746,11 @@ window.VOCABULARY_DATA = [
     "emoji": "🧙‍♀️",
     "meaning_gr": "μοχθηρός, κακός",
     "definition_en": "very bad, cruel, and doing evil things",
-    "example": "The bad queen did many evil things.",
-    "category": "Character"
+    "example": "The wicked queen wanted to harm Snow White.",
+    "category": "Character",
+    "updated_audio": [
+      "example"
+    ]
   },
   {
     "id": 52,
@@ -620,9 +760,12 @@ window.VOCABULARY_DATA = [
     "der": "Opp: tame (adj)",
     "emoji": "🐗",
     "meaning_gr": "άγριος",
-    "definition_en": "living free in nature without people",
+    "definition_en": "living or growing in nature, not kept or grown by people",
     "example": "They saw wild horses running on the grass.",
-    "category": "Animals"
+    "category": "Animals",
+    "updated_audio": [
+      "def"
+    ]
   },
   {
     "id": 53,
@@ -632,9 +775,13 @@ window.VOCABULARY_DATA = [
     "der": "Der: wing (n)",
     "emoji": "🪽",
     "meaning_gr": "φτερωτός",
-    "definition_en": "having wings to fly",
-    "example": "The magic bird flies high in the blue sky.",
-    "category": "Appearance"
+    "definition_en": "having wings",
+    "example": "A winged horse flew over the mountains.",
+    "category": "Appearance",
+    "updated_audio": [
+      "def",
+      "example"
+    ]
   },
   {
     "id": 54,
@@ -645,7 +792,10 @@ window.VOCABULARY_DATA = [
     "emoji": "🧙‍♀️",
     "meaning_gr": "μάγισσα",
     "definition_en": "a woman in stories who has magic powers",
-    "example": "The old woman makes magic in her dark house.",
-    "category": "Creatures"
+    "example": "The witch cast a spell on the prince.",
+    "category": "Creatures",
+    "updated_audio": [
+      "example"
+    ]
   }
 ];
