@@ -55,8 +55,8 @@
     "der": "Der: bank (n), banking (n)",
     "emoji": "💼",
     "meaning_gr": "τραπεζίτης",
-    "definition_en": "an important person who manages a bank and money",
-    "example": "The bus conductor is not a banker with extra money.",
+    "definition_en": "a person who works in banking or manages a bank",
+    "example": "The banker helped us open a bank account.",
     "category": "People and Roles"
   },
   {
@@ -103,7 +103,7 @@
     "der": "Der: nail-biting (adj)",
     "emoji": "😬",
     "meaning_gr": "τρώω τα νύχια μου",
-    "definition_en": "to cut the hard ends of your fingers with teeth",
+    "definition_en": "to use your teeth to bite the ends of your fingernails",
     "example": "Children often bite their nails when they feel nervous.",
     "category": "Actions and Habits"
   },
@@ -188,7 +188,7 @@
     "emoji": "👶",
     "meaning_gr": "μπουσουλάω, σέρνομαι",
     "definition_en": "to move slowly on your hands and knees like babies",
-    "example": "Babies crawl across the floor before they learn walking.",
+    "example": "Babies crawl across the floor before they learn to walk.",
     "category": "Actions and Habits"
   },
   {
@@ -211,7 +211,7 @@
     "der": "Der: direct (v, adj)",
     "emoji": "🧭",
     "meaning_gr": "κατεύθυνση",
-    "definition_en": "the way you go towards north, south, east, west",
+    "definition_en": "the way that someone or something is moving or facing",
     "example": "Walk in that direction until you reach the museum.",
     "category": "Directions and Places"
   },
@@ -224,7 +224,7 @@
     "emoji": "🚍",
     "meaning_gr": "διώροφο λεωφορείο",
     "definition_en": "a tall bus that has two floors for passengers",
-    "example": "We sat on top of the red double-decker bus.",
+    "example": "We sat upstairs on the red double-decker bus.",
     "category": "Travel and Transport"
   },
   {
@@ -235,8 +235,8 @@
     "der": "Opp: male",
     "emoji": "👩",
     "meaning_gr": "γυναίκα, θηλυκός",
-    "definition_en": "a woman or girl",
-    "example": "Old rules asked men to speak respectfully to each female.",
+    "definition_en": "a woman or girl; as an adjective, describes a woman or girl",
+    "example": "The school invited a female bus driver to talk to our class.",
     "category": "People and Roles"
   },
   {
@@ -295,8 +295,8 @@
     "der": "Syn: high heels",
     "emoji": "👠",
     "meaning_gr": "ψηλοτάκουνα παπούτσια",
-    "definition_en": "smart boots or items for feet that make you taller",
-    "example": "She had high heeled shoes at the dancing party.",
+    "definition_en": "shoes with high heels that make the person wearing them taller",
+    "example": "She wore high-heeled shoes to the party.",
     "category": "Clothes and Appearance"
   },
   {
@@ -319,7 +319,7 @@
     "der": "Der: imposition (n)",
     "emoji": "⚖️",
     "meaning_gr": "επιβάλλω, φορτώνω υποχρέωση",
-    "definition_en": "to make someone take an extra job that is not fair",
+    "definition_en": "to make someone accept a rule or do extra work they did not choose",
     "example": "Do not impose extra work on the conductor.",
     "category": "Actions and Habits"
   },
@@ -356,7 +356,7 @@
     "emoji": "🧍",
     "meaning_gr": "ακουμπώ πάνω σε, στηρίζομαι",
     "definition_en": "to rest your body against a wall or door",
-    "example": "Do not lean against the train doors while moving.",
+    "example": "Do not lean against the train doors while the train is moving.",
     "category": "Actions and Habits"
   },
   {
@@ -379,7 +379,7 @@
     "der": "Der: linen (adj)",
     "emoji": "🧵",
     "meaning_gr": "λινό ύφασμα",
-    "definition_en": "light material made from plants for summer clothes",
+    "definition_en": "a cloth made from the flax plant",
     "example": "Ancient Greeks loved linen during hot summer days.",
     "category": "Clothes and Appearance"
   },
@@ -427,7 +427,7 @@
     "der": "Syn: package",
     "emoji": "📦",
     "meaning_gr": "δέμα",
-    "definition_en": "a box or pack in brown paper sent by post",
+    "definition_en": "an item wrapped or put in a box to be sent or delivered",
     "example": "A worker left a large parcel at our door.",
     "category": "Travel and Transport"
   },
@@ -439,7 +439,7 @@
     "der": "Der: perfumed (adj)",
     "emoji": "🧴",
     "meaning_gr": "άρωμα",
-    "definition_en": "nice smelling water that people put on their skin",
+    "definition_en": "a liquid with a pleasant smell that people put on their skin",
     "example": "Ancient men and women both put on sweet perfume.",
     "category": "Clothes and Appearance"
   },
@@ -499,7 +499,7 @@
     "der": "Der: signal (v)",
     "emoji": "🚦",
     "meaning_gr": "σήμα, σηματοδότης",
-    "definition_en": "a light or sign that tells drivers to go",
+    "definition_en": "a light or sign that tells drivers when to stop or go",
     "example": "The railway signal turned green and the train started.",
     "category": "Travel and Transport"
   },
@@ -547,8 +547,8 @@
     "der": "Sing: toga",
     "emoji": "🏛️",
     "meaning_gr": "τήβεννοι (ενδύματα)",
-    "definition_en": "long white dresses that men and women wore in ancient Greece",
-    "example": "Men and women wore warm togas during cold months.",
+    "definition_en": "long pieces of cloth worn over other clothes in ancient Rome",
+    "example": "In ancient Rome, some men wore white togas at public events.",
     "category": "Clothes and Appearance"
   },
   {
@@ -632,7 +632,7 @@
     "emoji": "🚇",
     "meaning_gr": "υπόγειος σιδηρόδρομος, μετρό",
     "definition_en": "a railway under the city streets where trains carry passengers",
-    "example": "Covent Garden is a busy station in London.",
+    "example": "We took the Underground to Covent Garden.",
     "category": "Travel and Transport"
   },
   {
@@ -643,7 +643,7 @@
     "der": "Der: uniformed (adj)",
     "emoji": "👔",
     "meaning_gr": "στολή (μαθητική, επαγγελματική)",
-    "definition_en": "matching clothes that all children have for their school",
+    "definition_en": "special clothes worn by members of a group, such as pupils at a school",
     "example": "Pupils used to have a blue uniform at school.",
     "category": "Clothes and Appearance"
   },
@@ -668,7 +668,7 @@
     "emoji": "👕",
     "meaning_gr": "φορώ",
     "definition_en": "to have clothes, shoes, or perfume on your body",
-    "example": "Students have warm clothes during the cold winter days.",
+    "example": "Students wear warm clothes in winter.",
     "category": "Actions and Habits"
   }
 ]

@@ -94,10 +94,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   function getAudioPath(type, padId) {
     const base = selectedVoice === 'neural' ? `../../unit${unitNum}/assets/audio_neural` : `../../unit${unitNum}/assets/audio`;
     switch (type) {
-      case 'word': return `${base}/words/${padId}_word.mp3${unitNum === '3' ? '?v=edge-u3-20261214' : ''}`;
-      case 'def': return `${base}/defs/${padId}_definition.mp3${unitNum === '3' ? '?v=edge-u3-20261214' : ''}`;
-      case 'example': return `${base}/examples/${padId}_example.mp3${unitNum === '3' ? '?v=edge-u3-20261214' : ''}`;
-      default: return `${base}/words/${padId}_word.mp3${unitNum === '3' ? '?v=edge-u3-20261214' : ''}`;
+      case 'word': return `${base}/words/${padId}_word.mp3${unitNum === '3' ? '?v=edge-u3-20261214' : '?v=vocab-audit-20261214'}`;
+      case 'def': return `${base}/defs/${padId}_definition.mp3${unitNum === '3' ? '?v=edge-u3-20261214' : '?v=vocab-audit-20261214'}`;
+      case 'example': return `${base}/examples/${padId}_example.mp3${unitNum === '3' ? '?v=edge-u3-20261214' : '?v=vocab-audit-20261214'}`;
+      default: return `${base}/words/${padId}_word.mp3${unitNum === '3' ? '?v=edge-u3-20261214' : '?v=vocab-audit-20261214'}`;
     }
   }
 
@@ -1161,14 +1161,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   function loadTtsScript() {
     if (!ttsScriptPreview) return;
-    fetch(`vocabulary_unit${unitNum}_tts.txt`)
-      .then(res => res.text())
-      .then(txt => {
-        ttsScriptPreview.textContent = txt;
-      })
-      .catch(() => {
-        ttsScriptPreview.textContent = `Loaded offline vocabulary dataset for ${vocabList.length} items.`;
-      });
+    ttsScriptPreview.textContent = vocabList.map(item => [
+      `=== ITEM ${String(item.id).padStart(2, '0')}: ${item.word} ===`,
+      `Part of Speech: ${item.pos || ''}`,
+      `IPA Phonetics:  ${item.ipa || ''}`,
+      `Derivatives:    ${item.der || ''}`,
+      `Greek Meaning:  ${item.meaning_gr || ''}`,
+      `English Def:    ${item.definition_en || ''}`,
+      `Example:        ${item.example || ''}`
+    ].join('\n')).join('\n\n');
   }
 
   if (copyTtsBtn) {

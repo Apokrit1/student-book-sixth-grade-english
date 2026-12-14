@@ -5,7 +5,7 @@
     "part_of_speech": "noun",
     "ipa": "/ˌædæpˈteɪʃn/",
     "meaning_gr": "διασκευή (έργου / ιστορίας)",
-    "definition_en": "A book or play that has been changed to make a new film or show.",
+    "definition_en": "A new version of a story, book or play, often made for film or theatre.",
     "example": "We watched a musical adaptation of the old fairy tale."
   },
   {
@@ -51,7 +51,7 @@
     "ipa": "/ˈbækɡraʊnd/",
     "meaning_gr": "παρασκήνιο, υπόβαθρο, φόντο",
     "definition_en": "The part of a picture or stage that is behind the main things.",
-    "example": "Soft guitar music played in the background while the actors talked."
+    "example": "There were painted trees in the background of the stage."
   },
   {
     "id": 7,
@@ -132,7 +132,7 @@
     "ipa": "/ˌdaʊnˈtaʊn/",
     "meaning_gr": "κέντρο της πόλης",
     "definition_en": "The central busy part of a city where shops and theatres are.",
-    "example": "We took the bus downtown to visit the music museum."
+    "example": "The city's downtown is busy on Saturdays."
   },
   {
     "id": 16,
@@ -257,8 +257,8 @@
     "part_of_speech": "adjective",
     "ipa": "/ˌɪnstrəˈmentl/",
     "meaning_gr": "οργανικός (μουσική μόνο με όργανα)",
-    "definition_en": "Music played using musical tools without any singing voices.",
-    "example": "The band played a fast instrumental song before the singer arrived."
+    "definition_en": "Describes music played on instruments without singing.",
+    "example": "The band played an instrumental piece before the singer arrived."
   },
   {
     "id": 30,
@@ -366,7 +366,7 @@
     "ipa": "/pəˈfɔːməns/",
     "meaning_gr": "παράσταση, εκτέλεση",
     "definition_en": "The act of acting, dancing, or playing music in front of people.",
-    "example": "The school band made a good performance at the town square."
+    "example": "The school band gave a great performance in the town square."
   },
   {
     "id": 42,
@@ -482,7 +482,7 @@
     "part_of_speech": "noun",
     "ipa": "/strɪŋ/",
     "meaning_gr": "χορδή (οργάνου)",
-    "definition_en": "A tight wire on an instrument that makes music when you touch it.",
+    "definition_en": "A thin, tight piece of material on an instrument that makes a sound when played.",
     "example": "He had to replace the top string on his guitar."
   },
   {
@@ -491,8 +491,8 @@
     "part_of_speech": "noun",
     "ipa": "/ˈtɔɪlətriz/",
     "meaning_gr": "είδη ατομικής υγιεινής / καθαριότητας",
-    "definition_en": "Things you use to clean your body, like soap and water.",
-    "example": "She packed soap, clean towels, and toiletries in her small bag."
+    "definition_en": "Things like soap, shampoo and toothpaste that you use to keep yourself clean.",
+    "example": "She packed her toiletries, including soap and shampoo, in a small bag."
   },
   {
     "id": 56,

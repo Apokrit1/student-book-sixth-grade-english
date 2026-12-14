@@ -1,1 +1,1 @@
-A swimming race where swimmers can choose any way to swim.
+A swimming event in which swimmers can choose how to swim; most use the front crawl.

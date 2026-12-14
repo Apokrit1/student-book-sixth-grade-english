@@ -1,13 +1,13 @@
-# ENGLISH 6TH GRADE (ΣΤ' ΔΗΜΟΤΙΚΟΥ) - UNIT 2: GOING SHOPPING
+# ENGLISH 6TH GRADE - UNIT 2
 # VOCABULARY AUDIO & PRONUNCIATION SCRIPT (48 LEXICAL ITEMS)
-# PRE-RENDERED IN TWO OFFLINE VOICES: SONIA (NEURAL AI) & CLASSIC GOOGLE TTS
+# PRERECORDED AUDIO; UPDATED LINES USE SONIA (MICROSOFT EDGE TTS)
 
 === ITEM 01: BAGGY ===
 Part of Speech: (adj)
 IPA Phonetics:  [ˈbæɡi]
 Derivatives:    Der: bagginess (n)
 Greek Meaning:  χαλαρός, φαρδύς
-English Def:    larger than the body and easy to wear
+English Def:    very loose and wide, especially when talking about clothes
 Example:        This baggy skirt is comfortable.
 
 === ITEM 02: BAKERY ===
@@ -64,7 +64,7 @@ IPA Phonetics:  [ˈdeəri]
 Derivatives:    Der: dairy (adj)
 Greek Meaning:  γαλακτοκομικά προϊόντα, γαλακτοπωλείο
 English Def:    milk, cheese, butter and similar foods
-Example:        We buy milk at the dairy.
+Example:        Some people avoid dairy, such as milk and cheese.
 
 === ITEM 09: DELICIOUS ===
 Part of Speech: (adj)
@@ -72,7 +72,7 @@ IPA Phonetics:  [dɪˈlɪʃəs]
 Derivatives:    Der: deliciously (adv)
 Greek Meaning:  νόστιμος
 English Def:    tasting very good
-Example:        The cake tastes very good.
+Example:        The chocolate cake is delicious.
 
 === ITEM 10: DENIM ===
 Part of Speech: (n)
@@ -111,7 +111,7 @@ Part of Speech: (n)
 IPA Phonetics:  [ˈfæʃn mɒdl]
 Derivatives:    Der: model (v)
 Greek Meaning:  μοντέλο μόδας
-English Def:    a person who shows clothes to customers
+English Def:    a person who wears clothes to show them to other people
 Example:        The fashion model is wearing a sweater.
 
 === ITEM 15: FLAVOUR ===
@@ -127,16 +127,16 @@ Part of Speech: (n)
 IPA Phonetics:  [ˈflaɪə]
 Derivatives:    Der: fly (v)
 Greek Meaning:  διαφημιστικό φυλλάδιο
-English Def:    a printed sheet with pictures and prices for shops
+English Def:    a printed sheet that gives information or advertises something
 Example:        Read the flyer before you shop.
 
 === ITEM 17: FRUIT FLANS ===
 Part of Speech: (n pl)
 IPA Phonetics:  [fruːt flænz]
 Derivatives:    Der: fruit (n), flan (n)
-Greek Meaning:  τάρτα φρούτων
-English Def:    sweet cakes with a soft fruit filling
-Example:        The bakery sells a sweet dessert with fruit.
+Greek Meaning:  τάρτες φρούτων
+English Def:    sweet tarts made with fruit
+Example:        The bakery sells fresh fruit flans.
 
 === ITEM 18: ITEM ===
 Part of Speech: (n)
@@ -160,7 +160,7 @@ IPA Phonetics:  [ˈleðə]
 Derivatives:    Der: leathery (adj)
 Greek Meaning:  δέρμα
 English Def:    a strong material made from animal skin
-Example:        This belt is made from animal skin.
+Example:        This belt is made from leather.
 
 === ITEM 21: LOOSE ===
 Part of Speech: (adj)
@@ -174,7 +174,7 @@ Example:        The loose shirt is comfortable.
 Part of Speech: (v)
 IPA Phonetics:  [mætʃ]
 Derivatives:    Der: matching (adj), match (n)
-Greek Meaning:  ταιριάζει, συνδυάζεται
+Greek Meaning:  ταιριάζω, συνδυάζομαι
 English Def:    to look right with something else
 Example:        These shoes match her skirt.
 
@@ -200,7 +200,7 @@ IPA Phonetics:  [ˈmʌfɪnz]
 Derivatives:    Der: muffin (n)
 Greek Meaning:  μάφιν
 English Def:    small baked cakes with a rounded top
-Example:        We buy small cakes for breakfast.
+Example:        We buy muffins for breakfast.
 
 === ITEM 26: ORGANIC PRODUCTS ===
 Part of Speech: (n pl)
@@ -214,9 +214,9 @@ Example:        The shop sells organic products.
 Part of Speech: (n)
 IPA Phonetics:  [peər əv ˈsniːkəz]
 Derivatives:    Der: pair (n)
-Greek Meaning:  αθλητικά παπούτσια, σνίκερς
+Greek Meaning:  ζευγάρι αθλητικά παπούτσια, ζευγάρι σνίκερς
 English Def:    shoes for sport, one for each foot
-Example:        The new shoes are comfortable.
+Example:        My new pair of sneakers is very comfortable.
 
 === ITEM 28: PASTRY ===
 Part of Speech: (n)
@@ -231,16 +231,16 @@ Part of Speech: (n pl)
 IPA Phonetics:  [pɔːk tʃɒps]
 Derivatives:    Der: pork (n), chop (n)
 Greek Meaning:  χοιρινές μπριζόλες
-English Def:    pieces of meat from a pig
-Example:        The meat from a pig is fresh.
+English Def:    thick slices of pork, usually with a bone
+Example:        We have pork chops for dinner.
 
 === ITEM 30: POULTRY ===
 Part of Speech: (n)
 IPA Phonetics:  [ˈpəʊltri]
 Derivatives:    Der: poultry (adj)
 Greek Meaning:  πουλερικά
-English Def:    birds that we keep for eggs or meat
-Example:        Poultry is in the meat section.
+English Def:    birds kept for eggs or meat, or meat from these birds
+Example:        The shop sells poultry such as chicken and turkey.
 
 === ITEM 31: QUANTITY ===
 Part of Speech: (n)
@@ -255,7 +255,7 @@ Part of Speech: (n)
 IPA Phonetics:  [rɪˈsiːt]
 Derivatives:    Der: receive (v)
 Greek Meaning:  απόδειξη
-English Def:    a paper that shows what you pay
+English Def:    a record that shows what you bought and how much you paid
 Example:        Keep the receipt after you pay.
 
 === ITEM 33: SELECTION ===
@@ -279,7 +279,7 @@ Part of Speech: (n)
 IPA Phonetics:  [skɜːt]
 Derivatives:    Der: skirt (v)
 Greek Meaning:  φούστα
-English Def:    a woman's clothes for the lower body
+English Def:    a piece of clothing that hangs down from the waist and does not have separate legs
 Example:        She is wearing a short skirt.
 
 === ITEM 36: SMART ===
@@ -303,14 +303,14 @@ Part of Speech: (n)
 IPA Phonetics:  [ˈsʌbtəʊtəl]
 Derivatives:    Der: sub- (prefix), total (n)
 Greek Meaning:  υποσύνολο
-English Def:    the cost of one line before the final amount
-Example:        The subtotal is less than the total.
+English Def:    the sum of some amounts before other amounts are added
+Example:        The subtotal is ten euros before we add the two-euro delivery charge.
 
 === ITEM 39: SUIT ===
 Part of Speech: (v)
 IPA Phonetics:  [suːt]
 Derivatives:    Der: suit (v), suitable (adj)
-Greek Meaning:  ταιριάζει
+Greek Meaning:  ταιριάζω σε κάποιον, μου πάει
 English Def:    to look right for someone
 Example:        This colour suits you.
 
@@ -328,7 +328,7 @@ IPA Phonetics:  [ˈtemptɪŋ]
 Derivatives:    Der: tempt (v), temptingly (adv)
 Greek Meaning:  δελεαστικός, ελκυστικός
 English Def:    making someone want it very much
-Example:        The cake looks very good.
+Example:        The chocolate cake looks very tempting.
 
 === ITEM 42: TIGHT ===
 Part of Speech: (adj)
@@ -367,16 +367,16 @@ Part of Speech: (n)
 IPA Phonetics:  [ˈtɜːki]
 Derivatives:    Der: turkeys (n pl)
 Greek Meaning:  γαλοπούλα
-English Def:    a large bird that we eat for a special meal
-Example:        We eat a large bird for dinner.
+English Def:    a large bird, or the meat from this bird
+Example:        We eat turkey at Christmas.
 
-=== ITEM 47: UNIT PICE ===
+=== ITEM 47: UNIT PRICE ===
 Part of Speech: (n)
-IPA Phonetics:  [ˈjuːnɪt paɪs]
+IPA Phonetics:  [ˈjuːnɪt praɪs]
 Derivatives:    Der: unit (n), price (n)
 Greek Meaning:  τιμή μονάδας
-English Def:    the price of one thing in a shop
-Example:        The form shows the price for one item.
+English Def:    the price for one item or for one set amount, such as a kilo
+Example:        The unit price of these apples is one euro per kilo.
 
 === ITEM 48: WOOLEN ===
 Part of Speech: (adj)

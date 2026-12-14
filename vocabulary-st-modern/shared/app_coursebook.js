@@ -173,9 +173,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   function getVocabAudioPath(type, padId) {
     const base = selectedVoice === 'neural' ? `../../unit${unitNum}/assets/audio_neural` : `../../unit${unitNum}/assets/audio`;
-    if (type === 'def') return `${base}/defs/${padId}_definition.mp3${unitNum === '3' ? '?v=edge-u3-20261214' : ''}`;
-    if (type === 'example') return `${base}/examples/${padId}_example.mp3${unitNum === '3' ? '?v=edge-u3-20261214' : ''}`;
-    return `${base}/words/${padId}_word.mp3${unitNum === '3' ? '?v=edge-u3-20261214' : ''}`;
+    if (type === 'def') return `${base}/defs/${padId}_definition.mp3${unitNum === '3' ? '?v=edge-u3-20261214' : '?v=vocab-audit-20261214'}`;
+    if (type === 'example') return `${base}/examples/${padId}_example.mp3${unitNum === '3' ? '?v=edge-u3-20261214' : '?v=vocab-audit-20261214'}`;
+    return `${base}/words/${padId}_word.mp3${unitNum === '3' ? '?v=edge-u3-20261214' : '?v=vocab-audit-20261214'}`;
   }
 
   function stopAudio() {

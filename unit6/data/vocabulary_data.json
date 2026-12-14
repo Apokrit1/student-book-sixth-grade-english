@@ -199,7 +199,7 @@
     "der": "Der: compassion (n)",
     "emoji": "🤲",
     "meaning_gr": "συμπονετικός",
-    "definition_en": "feeling love and wanting to help people who are hurt",
+    "definition_en": "showing that you care about people who are hurt or having a hard time",
     "example": "The nurse is compassionate and listens to patients kindly.",
     "category": "Personal Traits"
   },
@@ -320,7 +320,7 @@
     "emoji": "🏢",
     "meaning_gr": "εγκαταστάσεις, διευκολύνσεις",
     "definition_en": "rooms or equipment provided for people to use",
-    "example": "Lifeguards can use the modern facilities of the beach.",
+    "example": "The beach has facilities such as showers and changing rooms.",
     "category": "Workplace and Environment"
   },
   {
@@ -331,8 +331,8 @@
     "der": "Sing: foreign language",
     "emoji": "🗣️",
     "meaning_gr": "ξένες γλώσσες",
-    "definition_en": "ways of speaking that people use in other countries",
-    "example": "Air traffic controllers must speak foreign languages well.",
+    "definition_en": "languages that are not your own or are not commonly spoken in your country",
+    "example": "She studies two foreign languages at school: French and German.",
     "category": "School Subjects and Knowledge"
   },
   {
@@ -440,7 +440,7 @@
     "emoji": "📦",
     "meaning_gr": "σωρός, πλήθος, πολλά",
     "definition_en": "a very large number or amount of things",
-    "example": "The car carried loads of heavy boxes.",
+    "example": "We packed loads of sandwiches for the school trip.",
     "category": "Workplace and Environment"
   },
   {
@@ -452,7 +452,7 @@
     "emoji": "📍",
     "meaning_gr": "τοποθεσία",
     "definition_en": "the exact place where someone or something is",
-    "example": "The nurse travels to a different home location each day.",
+    "example": "The map shows the location of the hospital.",
     "category": "Workplace and Environment"
   },
   {
@@ -512,7 +512,7 @@
     "emoji": "💼",
     "meaning_gr": "επάγγελμα",
     "definition_en": "a person's job or regular paid work",
-    "example": "Doctor is a popular occupation for young students.",
+    "example": "When the form asked for her occupation, she wrote ‘nurse’.",
     "category": "Professions and Careers"
   },
   {
@@ -536,7 +536,7 @@
     "emoji": "👩‍🦱",
     "meaning_gr": "περμανάντ",
     "definition_en": "a special way to make straight hair become curly",
-    "example": "My aunt had a new perm on her hair.",
+    "example": "My aunt got a perm because she wanted curly hair.",
     "category": "Tools and Equipment"
   },
   {
@@ -583,7 +583,7 @@
     "der": "Sing: razor",
     "emoji": "🪒",
     "meaning_gr": "ξυράφια",
-    "definition_en": "thin metal things used to cut hair very close to skin",
+    "definition_en": "tools with sharp blades used to cut hair close to the skin",
     "example": "Workers keep their razors in a clean box.",
     "category": "Tools and Equipment"
   },
@@ -607,7 +607,7 @@
     "der": "Der: responsibility (n), responsibly (adv)",
     "emoji": "🤝",
     "meaning_gr": "υπεύθυνος",
-    "definition_en": "having the job to look after someone and keep them safe",
+    "definition_en": "having the duty to look after someone or make sure something is done",
     "example": "The class president is responsible for the books.",
     "category": "Personal Traits"
   },
@@ -680,7 +680,7 @@
     "emoji": "🌟",
     "meaning_gr": "με αυτοπεποίθηση",
     "definition_en": "feeling sure about your own abilities and qualities",
-    "example": "A self-confident pupil can answer all the questions.",
+    "example": "The self-confident pupil was not afraid to speak in front of the class.",
     "category": "Personal Traits"
   },
   {
@@ -751,7 +751,7 @@
     "der": "Pattern: tamper with",
     "emoji": "⚠️",
     "meaning_gr": "παραποιώ, πειράζω απρόσεκτα",
-    "definition_en": "to touch or break something that is not safe to touch",
+    "definition_en": "to touch or change something without permission, often in a way that causes a problem",
     "example": "Do not tamper with light switches at school.",
     "category": "Actions and Responsibilities"
   },
@@ -799,7 +799,7 @@
     "der": "Der: voluntary (adj)",
     "emoji": "🙋",
     "meaning_gr": "εθελοντής, προσφέρω εθελοντικά",
-    "definition_en": "a person who offers to do work without being paid",
+    "definition_en": "a person who offers to help without being paid; to offer to do something",
     "example": "Maria works as a volunteer saving wild animals.",
     "category": "Professions and Careers"
   },
@@ -811,7 +811,7 @@
     "der": "Var: weather forecaste; Der: forecast (v, n)",
     "emoji": "🌤️",
     "meaning_gr": "μετεωρολόγος, προγνώστης καιρού",
-    "definition_en": "a person who tells us if it will rain tomorrow",
+    "definition_en": "a person who tells us what the weather is likely to be like",
     "example": "The weather forecaster predicted sunny skies for tomorrow.",
     "category": "Professions and Careers"
   },

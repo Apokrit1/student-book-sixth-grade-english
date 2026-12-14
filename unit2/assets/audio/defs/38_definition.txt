@@ -1,1 +1,1 @@
-the cost of one line before the final amount
+the sum of some amounts before other amounts are added

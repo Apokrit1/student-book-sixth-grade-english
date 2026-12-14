@@ -259,7 +259,7 @@
     "der": "Der: landing (n)",
     "emoji": "🛬",
     "meaning_gr": "προσγειώνομαι",
-    "definition_en": "to bring an aircraft down onto the ground or water safely",
+    "definition_en": "to come down onto the ground or water after flying",
     "example": "The plane will land in Dublin soon.",
     "category": "Aviation"
   },
@@ -307,7 +307,7 @@
     "der": "",
     "emoji": "👃",
     "meaning_gr": "ρύγχος (αεροπλάνου), μύτη",
-    "definition_en": "the pointed front part of an aeroplane",
+    "definition_en": "the front part of an aeroplane",
     "example": "The plane has a round nose at the front.",
     "category": "Parts of a Plane"
   },
@@ -463,8 +463,8 @@
     "der": "Der: waxy (adj)",
     "emoji": "🕯️",
     "meaning_gr": "κερί (υλικό)",
-    "definition_en": "a soft yellow material from bees that becomes soft when warm",
-    "example": "The hot sun melted the wax wings.",
+    "definition_en": "a material used to make candles that becomes soft when warm",
+    "example": "The heat melted the wax that held the feathers together.",
     "category": "The Myth and Art"
   },
   {
@@ -475,7 +475,7 @@
     "der": "Der: winged (adj)",
     "emoji": "🪶",
     "meaning_gr": "φτερό (πτηνού ή αεροπλάνου)",
-    "definition_en": "one of the flat side parts that helps an aircraft stay in the air",
+    "definition_en": "one of the parts on either side of a bird or plane that help it fly",
     "example": "The bird hurt its left wing.",
     "category": "Parts of a Plane"
   },
