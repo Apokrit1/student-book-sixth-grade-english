@@ -172,15 +172,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   function getVocabAudioPath(type, padId) {
-    const revised = unitNum === '3' && vocabList.find(item => item.id === Number(padId));
-    if (revised && revised.updated_audio?.includes(type)) {
-      const field = type === 'def' ? 'definition_en' : type;
-      return 'vocab-tts:' + encodeURIComponent(revised[field]);
-    }
     const base = selectedVoice === 'neural' ? `../../unit${unitNum}/assets/audio_neural` : `../../unit${unitNum}/assets/audio`;
-    if (type === 'def') return `${base}/defs/${padId}_definition.mp3`;
-    if (type === 'example') return `${base}/examples/${padId}_example.mp3`;
-    return `${base}/words/${padId}_word.mp3`;
+    if (type === 'def') return `${base}/defs/${padId}_definition.mp3${unitNum === '3' ? '?v=edge-u3-20261214' : ''}`;
+    if (type === 'example') return `${base}/examples/${padId}_example.mp3${unitNum === '3' ? '?v=edge-u3-20261214' : ''}`;
+    return `${base}/words/${padId}_word.mp3${unitNum === '3' ? '?v=edge-u3-20261214' : ''}`;
   }
 
   function stopAudio() {

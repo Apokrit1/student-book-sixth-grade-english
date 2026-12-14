@@ -92,17 +92,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Helper function for dynamic audio paths based on selected voice
   function getAudioPath(type, padId) {
-    const revised = unitNum === '3' && vocabList.find(item => item.id === Number(padId));
-    if (revised && revised.updated_audio?.includes(type)) {
-      const field = type === 'def' ? 'definition_en' : type;
-      return 'vocab-tts:' + encodeURIComponent(revised[field]);
-    }
     const base = selectedVoice === 'neural' ? `../../unit${unitNum}/assets/audio_neural` : `../../unit${unitNum}/assets/audio`;
     switch (type) {
-      case 'word': return `${base}/words/${padId}_word.mp3`;
-      case 'def': return `${base}/defs/${padId}_definition.mp3`;
-      case 'example': return `${base}/examples/${padId}_example.mp3`;
-      default: return `${base}/words/${padId}_word.mp3`;
+      case 'word': return `${base}/words/${padId}_word.mp3${unitNum === '3' ? '?v=edge-u3-20261214' : ''}`;
+      case 'def': return `${base}/defs/${padId}_definition.mp3${unitNum === '3' ? '?v=edge-u3-20261214' : ''}`;
+      case 'example': return `${base}/examples/${padId}_example.mp3${unitNum === '3' ? '?v=edge-u3-20261214' : ''}`;
+      default: return `${base}/words/${padId}_word.mp3${unitNum === '3' ? '?v=edge-u3-20261214' : ''}`;
     }
   }
 

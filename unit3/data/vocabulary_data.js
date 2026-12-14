@@ -21,10 +21,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "ανήσυχος, αγχωμένος",
     "definition_en": "feeling worried because something bad might happen",
     "example": "She feels anxious before a big test.",
-    "category": "Feelings",
-    "updated_audio": [
-      "example"
-    ]
+    "category": "Feelings"
   },
   {
     "id": 3,
@@ -36,10 +33,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "μαλώνω, διαφωνώ",
     "definition_en": "to speak angrily with someone when you disagree",
     "example": "The two boys often argue about the game.",
-    "category": "Actions",
-    "updated_audio": [
-      "example"
-    ]
+    "category": "Actions"
   },
   {
     "id": 4,
@@ -63,10 +57,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "σπηλιά",
     "definition_en": "a natural hole in rock or in the ground",
     "example": "The bear sleeps inside a dark cave.",
-    "category": "Places",
-    "updated_audio": [
-      "def"
-    ]
+    "category": "Places"
   },
   {
     "id": 6,
@@ -78,10 +69,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "νόμισμα, κέρμα",
     "definition_en": "a small, usually round piece of metal money",
     "example": "He found a silver coin on the street.",
-    "category": "Objects",
-    "updated_audio": [
-      "def"
-    ]
+    "category": "Objects"
   },
   {
     "id": 7,
@@ -93,10 +81,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "άνετος, ζεστός",
     "definition_en": "warm, comfortable, and pleasant to be in",
     "example": "We sat in a cosy room by the fire.",
-    "category": "Places",
-    "updated_audio": [
-      "example"
-    ]
+    "category": "Places"
   },
   {
     "id": 8,
@@ -108,10 +93,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "πονηρός, πανούργος",
     "definition_en": "clever at getting what you want by tricking others",
     "example": "The cunning fox tricked the birds into leaving their food.",
-    "category": "Character",
-    "updated_audio": [
-      "example"
-    ]
+    "category": "Character"
   },
   {
     "id": 9,
@@ -123,10 +105,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "ευαίσθητος, λεπτός",
     "definition_en": "easy to break or damage",
     "example": "The cup is made of delicate glass.",
-    "category": "Appearance",
-    "updated_audio": [
-      "def"
-    ]
+    "category": "Appearance"
   },
   {
     "id": 10,
@@ -150,11 +129,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "αηδιαστικός",
     "definition_en": "extremely unpleasant, often enough to make you feel sick",
     "example": "The water in the bucket had a disgusting smell.",
-    "category": "Appearance",
-    "updated_audio": [
-      "def",
-      "example"
-    ]
+    "category": "Appearance"
   },
   {
     "id": 12,
@@ -166,10 +141,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "βουτώ",
     "definition_en": "to jump into water, often head first",
     "example": "The boy likes to dive into the sea.",
-    "category": "Actions",
-    "updated_audio": [
-      "def"
-    ]
+    "category": "Actions"
   },
   {
     "id": 13,
@@ -181,10 +153,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "δράκος",
     "definition_en": "an imaginary creature, often with wings, that may breathe fire",
     "example": "The green dragon flies over the mountain.",
-    "category": "Creatures",
-    "updated_audio": [
-      "def"
-    ]
+    "category": "Creatures"
   },
   {
     "id": 14,
@@ -196,10 +165,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "νεράιδα",
     "definition_en": "a small imaginary being with magic powers, often shown with wings",
     "example": "The fairy helps the kind girl in the forest.",
-    "category": "Creatures",
-    "updated_audio": [
-      "def"
-    ]
+    "category": "Creatures"
   },
   {
     "id": 15,
@@ -235,10 +201,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "φλόγες",
     "definition_en": "hot bright parts of a burning fire",
     "example": "Bright flames rose from the campfire.",
-    "category": "Objects",
-    "updated_audio": [
-      "example"
-    ]
+    "category": "Objects"
   },
   {
     "id": 18,
@@ -250,10 +213,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "διαφεύγω, τρέπομαι σε φυγή",
     "definition_en": "to run away quickly from danger",
     "example": "The birds flee when they see the cat.",
-    "category": "Actions",
-    "updated_audio": [
-      "example"
-    ]
+    "category": "Actions"
   },
   {
     "id": 19,
@@ -265,10 +225,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "τρομακτικός",
     "definition_en": "making someone feel afraid or scared",
     "example": "He told us a frightening story about a dark house.",
-    "category": "Feelings",
-    "updated_audio": [
-      "example"
-    ]
+    "category": "Feelings"
   },
   {
     "id": 20,
@@ -280,10 +237,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "κατσίκα, γίδα",
     "definition_en": "an animal with horns that people often keep for milk or meat",
     "example": "The white goat is on the green hill.",
-    "category": "Animals",
-    "updated_audio": [
-      "def"
-    ]
+    "category": "Animals"
   },
   {
     "id": 21,
@@ -307,11 +261,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "απεχθής, απαίσιος, φρικτός",
     "definition_en": "extremely ugly or unpleasant to look at",
     "example": "The monster had a hideous face.",
-    "category": "Appearance",
-    "updated_audio": [
-      "def",
-      "example"
-    ]
+    "category": "Appearance"
   },
   {
     "id": 23,
@@ -323,10 +273,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "τεράστιος",
     "definition_en": "extremely large in size or amount",
     "example": "A huge ship blocked our view of the harbour.",
-    "category": "Appearance",
-    "updated_audio": [
-      "example"
-    ]
+    "category": "Appearance"
   },
   {
     "id": 24,
@@ -338,10 +285,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "άνθρωποι",
     "definition_en": "people; members of the human species",
     "example": "Creatures in the story look like tiny humans.",
-    "category": "Creatures",
-    "updated_audio": [
-      "def"
-    ]
+    "category": "Creatures"
   },
   {
     "id": 25,
@@ -353,10 +297,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "αγρυπνώ, φυλάω σκοπιά",
     "definition_en": "to stay awake or keep watch, often at night",
     "example": "The soldiers keep vigil on the high wall.",
-    "category": "Actions",
-    "updated_audio": [
-      "def"
-    ]
+    "category": "Actions"
   },
   {
     "id": 26,
@@ -368,10 +309,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "ιππότης",
     "definition_en": "in the Middle Ages, a soldier of high rank who often fought on horseback",
     "example": "The brave knight rides to help the village.",
-    "category": "Character",
-    "updated_audio": [
-      "def"
-    ]
+    "category": "Character"
   },
   {
     "id": 27,
@@ -383,10 +321,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "πιστός, αφοσιωμένος",
     "definition_en": "always ready to support someone or something you care about",
     "example": "The loyal dog never leaves the boy.",
-    "category": "Character",
-    "updated_audio": [
-      "def"
-    ]
+    "category": "Character"
   },
   {
     "id": 28,
@@ -398,11 +333,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "πολυτελής",
     "definition_en": "very comfortable and expensive",
     "example": "They stayed in a luxurious hotel with a pool.",
-    "category": "Places",
-    "updated_audio": [
-      "def",
-      "example"
-    ]
+    "category": "Places"
   },
   {
     "id": 29,
@@ -414,10 +345,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "τέρας",
     "definition_en": "a strange, frightening creature in stories",
     "example": "The monster hid under the bridge.",
-    "category": "Creatures",
-    "updated_audio": [
-      "example"
-    ]
+    "category": "Creatures"
   },
   {
     "id": 30,
@@ -429,10 +357,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "κυκλοθυμικός, κακόκεφος",
     "definition_en": "often in a bad mood or changing moods quickly",
     "example": "He becomes moody when he is very tired.",
-    "category": "Character",
-    "updated_audio": [
-      "def"
-    ]
+    "category": "Character"
   },
   {
     "id": 31,
@@ -444,10 +369,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "κακός, δυσάρεστος",
     "definition_en": "unkind, bad, and not friendly to other people",
     "example": "He made a nasty comment about her drawing.",
-    "category": "Character",
-    "updated_audio": [
-      "example"
-    ]
+    "category": "Character"
   },
   {
     "id": 32,
@@ -459,10 +381,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "άτακτος",
     "definition_en": "behaving badly or breaking rules, usually said of children",
     "example": "The naughty child does not listen to the teacher.",
-    "category": "Character",
-    "updated_audio": [
-      "def"
-    ]
+    "category": "Character"
   },
   {
     "id": 33,
@@ -475,11 +394,7 @@ window.VOCABULARY_DATA = [
     "definition_en": "a large, cruel monster in traditional stories",
     "example": "The cruel ogre lives in a dark stone castle.",
     "category": "Creatures",
-    "pending_errata": "E1: printed in Appendix V as 'orge' (typo for 'ogre'). The book pages print 'ogre'.",
-    "updated_audio": [
-      "word",
-      "def"
-    ]
+    "pending_errata": "E1: printed in Appendix V as 'orge' (typo for 'ogre'). The book pages print 'ogre'."
   },
   {
     "id": 34,
@@ -491,10 +406,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "υπερμεγέθης, πολύ μεγάλος",
     "definition_en": "much bigger than the usual size",
     "example": "He wears an oversized coat that reaches his knees.",
-    "category": "Appearance",
-    "updated_audio": [
-      "example"
-    ]
+    "category": "Appearance"
   },
   {
     "id": 35,
@@ -506,11 +418,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "κάνω φάρσες, ξεγελάω",
     "definition_en": "to do things to fool someone, often as a joke",
     "example": "Puck likes to play tricks on people in the forest.",
-    "category": "Actions",
-    "updated_audio": [
-      "def",
-      "example"
-    ]
+    "category": "Actions"
   },
   {
     "id": 36,
@@ -534,10 +442,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "πριγκίπισσα",
     "definition_en": "the daughter of a king or queen",
     "example": "The princess lived in a castle with her parents.",
-    "category": "Character",
-    "updated_audio": [
-      "example"
-    ]
+    "category": "Character"
   },
   {
     "id": 38,
@@ -549,11 +454,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "ερείπια",
     "definition_en": "what is left of a building after it has fallen down or been destroyed",
     "example": "We walked through the ruins of an old castle.",
-    "category": "Places",
-    "updated_audio": [
-      "def",
-      "example"
-    ]
+    "category": "Places"
   },
   {
     "id": 39,
@@ -565,11 +466,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "άγριος, βάναυσος",
     "definition_en": "very violent or cruel",
     "example": "In the story, a savage beast attacked the guards.",
-    "category": "Character",
-    "updated_audio": [
-      "def",
-      "example"
-    ]
+    "category": "Character"
   },
   {
     "id": 40,
@@ -581,11 +478,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "που έχει ναυαγήσει",
     "definition_en": "left in danger or stranded after the ship you are travelling on is wrecked",
     "example": "The shipwrecked sailors reached the shore.",
-    "category": "Myth & Stories",
-    "updated_audio": [
-      "def",
-      "example"
-    ]
+    "category": "Myth & Stories"
   },
   {
     "id": 41,
@@ -597,11 +490,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "φτύνω, εκτοξεύω",
     "definition_en": "to force liquid or something else out of your mouth",
     "example": "The dragon could spit fire.",
-    "category": "Actions",
-    "updated_audio": [
-      "def",
-      "example"
-    ]
+    "category": "Actions"
   },
   {
     "id": 42,
@@ -613,11 +502,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "ξωτικό, πνεύμα",
     "definition_en": "a small magical being in stories",
     "example": "Puck is a playful sprite who lives in the forest.",
-    "category": "Creatures",
-    "updated_audio": [
-      "def",
-      "example"
-    ]
+    "category": "Creatures"
   },
   {
     "id": 43,
@@ -629,11 +514,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "καταιγίδα",
     "definition_en": "a period of very bad weather with strong winds, often with heavy rain, snow, or thunder",
     "example": "A storm brought heavy rain and strong winds.",
-    "category": "Nature",
-    "updated_audio": [
-      "def",
-      "example"
-    ]
+    "category": "Nature"
   },
   {
     "id": 44,
@@ -645,10 +526,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "υπερφυσικός",
     "definition_en": "connected with magic and not explained by nature or science",
     "example": "In the story, the fairy has supernatural powers.",
-    "category": "Myth & Stories",
-    "updated_audio": [
-      "example"
-    ]
+    "category": "Myth & Stories"
   },
   {
     "id": 45,
@@ -660,11 +538,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "δύναμη, εξουσία",
     "definition_en": "the ability to do something or to make something happen",
     "example": "The fairy has the power to turn invisible.",
-    "category": "Myth & Stories",
-    "updated_audio": [
-      "def",
-      "example"
-    ]
+    "category": "Myth & Stories"
   },
   {
     "id": 46,
@@ -700,10 +574,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "άσχημος",
     "definition_en": "not pleasant to look at",
     "example": "The monster wore an ugly mask.",
-    "category": "Appearance",
-    "updated_audio": [
-      "example"
-    ]
+    "category": "Appearance"
   },
   {
     "id": 49,
@@ -715,11 +586,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "απρόβλεπτος",
     "definition_en": "hard to predict; you cannot easily tell what will happen next",
     "example": "The weather here is unpredictable: it can change in minutes.",
-    "category": "Character",
-    "updated_audio": [
-      "def",
-      "example"
-    ]
+    "category": "Character"
   },
   {
     "id": 50,
@@ -731,11 +598,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "μοχθηρός, βίαιος",
     "definition_en": "violent or cruel",
     "example": "A vicious dog chased the sheep.",
-    "category": "Character",
-    "updated_audio": [
-      "def",
-      "example"
-    ]
+    "category": "Character"
   },
   {
     "id": 51,
@@ -747,10 +610,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "μοχθηρός, κακός",
     "definition_en": "very bad, cruel, and doing evil things",
     "example": "The wicked queen wanted to harm Snow White.",
-    "category": "Character",
-    "updated_audio": [
-      "example"
-    ]
+    "category": "Character"
   },
   {
     "id": 52,
@@ -762,10 +622,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "άγριος",
     "definition_en": "living or growing in nature, not kept or grown by people",
     "example": "They saw wild horses running on the grass.",
-    "category": "Animals",
-    "updated_audio": [
-      "def"
-    ]
+    "category": "Animals"
   },
   {
     "id": 53,
@@ -777,11 +634,7 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "φτερωτός",
     "definition_en": "having wings",
     "example": "A winged horse flew over the mountains.",
-    "category": "Appearance",
-    "updated_audio": [
-      "def",
-      "example"
-    ]
+    "category": "Appearance"
   },
   {
     "id": 54,
@@ -793,9 +646,6 @@ window.VOCABULARY_DATA = [
     "meaning_gr": "μάγισσα",
     "definition_en": "a woman in stories who has magic powers",
     "example": "The witch cast a spell on the prince.",
-    "category": "Creatures",
-    "updated_audio": [
-      "example"
-    ]
+    "category": "Creatures"
   }
 ];
